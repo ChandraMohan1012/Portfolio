@@ -70,9 +70,14 @@ body::before {
   color: #ffffff;
 }
 
-/* Smooth animations */
-* {
-  transition: transform 0.3s ease, opacity 0.3s ease;
+/* Accessible focus ring helper */
+.focus-ring {
+  outline: none;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
 }
 
 /* Glass effect utility - minimalist theme */
