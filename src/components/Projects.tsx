@@ -2,16 +2,38 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-
+import {
+  Bot,
+  Home as HomeIcon,
+  TrendingUp,
+  Sprout,
+  Users,
+  ShoppingCart,
+  UtensilsCrossed,
+  Globe,
+  BarChart3,
+  Layers,
+  LayoutGrid,
+  Brain,
+  Smartphone,
+  ChevronRight,
+  X,
+  Play,
+  CheckCircle2,
+  Settings,
+  Github,
+  ExternalLink,
+  LucideIcon
+} from 'lucide-react'
 
 /* ── Project Case Studies Data ───────────────────────────────────────────── */
 interface Project {
   slug: string
   title: string
   shortName: string
-  mission: string
+  badge: string
   color: string
-  icon: string
+  icon: LucideIcon
   pBg: string
   description: string
   fullDescription: string
@@ -32,9 +54,9 @@ const PROJECTS: Project[] = [
     slug: 'eyes-ai-platform',
     title: 'EYES AI Platform',
     shortName: 'EYES',
-    mission: 'MISSION-08',
+    badge: 'V1 PRODUCTION',
     color: '#a855f7',
-    icon: 'fas fa-robot',
+    icon: Bot,
     pBg: 'radial-gradient(circle at 30% 30%, #f3e8ff, #a855f7, #581c87)',
     description: 'Production-ready AI chat platform and synthesis dashboard with Google/Slack integrations.',
     fullDescription: `EYES is an advanced, production-grade AI platform featuring a borderless chat interface and a dedicated Synthesis Dashboard. The application is built to provide seamless conversational AI experiences.\n\nIt integrates deeply with Google Cloud (OAuth authentication) and Slack for robust user management and workflow automation. The UI is designed with a premium, minimalist aesthetic using modern web technologies like Next.js.`,
@@ -67,9 +89,9 @@ const PROJECTS: Project[] = [
     slug: 'kanavu-illam',
     title: 'Kanavu Illam',
     shortName: 'Kanavu',
-    mission: 'MISSION-09',
+    badge: 'WEBGL / THREE.JS',
     color: '#10b981',
-    icon: 'fas fa-home',
+    icon: HomeIcon,
     pBg: 'radial-gradient(circle at 30% 30%, #d1fae5, #10b981, #047857)',
     description: 'Intelligent Architectural Visualization & Reporting Platform.',
     fullDescription: `Kanavu Illam is a cross-platform app that analyzes 2D floor plans using AI to generate Vastu compliance reports, structural analysis, and tiered cost estimations. It features a custom Three.js/WebGL engine that extrudes plans into interactive, rotatable 3D models directly inside Flutter.`,
@@ -99,12 +121,13 @@ const PROJECTS: Project[] = [
     slug: 'intelligent-trading-system',
     title: 'Intelligent Trading System',
     shortName: 'Trading AI',
-    mission: 'MISSION-01',
+    badge: 'IEEE PUBLISHED',
     color: '#94a3b8',
-    icon: 'fas fa-chart-line',
+    icon: TrendingUp,
     pBg: 'radial-gradient(circle at 30% 30%, #f8fafc, #94a3b8, #1e293b)',
     description: 'Python-based AI trading analysis using ML models and sentiment insights.',
     fullDescription: `This advanced trading system leverages artificial intelligence and machine learning to analyze market trends and generate actionable trading signals. The system combines multiple data sources including market data, news sentiment, and social media trends to provide comprehensive trading insights.
+
 
 The system uses advanced prompt engineering techniques to generate human-readable explanations for each trading signal, making it accessible to both novice and experienced traders. The AI models are continuously updated and refined based on market performance.`,
     tech: ['Python', 'Machine Learning', 'Sentiment Analysis', 'Prompt Engineering', 'AI Reporting'],
@@ -138,9 +161,9 @@ The system uses advanced prompt engineering techniques to generate human-readabl
     slug: 'soilmate',
     title: 'SoilMate: Smart Crop System',
     shortName: 'SoilMate',
-    mission: 'MISSION-02',
+    badge: 'ML & EXPLAINABLE AI',
     color: '#fbbf24',
-    icon: 'fas fa-seedling',
+    icon: Sprout,
     pBg: 'radial-gradient(circle at 30% 30%, #fef3c7, #fbbf24, #92400e)',
     description: 'AI-based system for crop, fertilizer, and crop health recommendations using soil data.',
     fullDescription: `SoilMate is an intelligent agricultural advisory system that helps farmers make data-driven decisions about crop selection, fertilizer application, and disease management. The system uses multiple machine learning models to analyze soil parameters and provide personalized recommendations.
@@ -175,9 +198,9 @@ The platform integrates advanced neural networks (ANN) for crop recommendation b
     slug: 'agroconnect',
     title: 'AgroConnect',
     shortName: 'AgroConnect',
-    mission: 'MISSION-03',
+    badge: 'OFFLINE-FIRST',
     color: '#38bdf8',
-    icon: 'fas fa-users',
+    icon: Users,
     pBg: 'radial-gradient(circle at 30% 30%, #e0f2fe, #38bdf8, #1e40af)',
     description: 'Multi-role Flutter app connecting farmers, workers, and equipment holders.',
     fullDescription: `AgroConnect is a comprehensive mobile platform that bridges the gap between various stakeholders in the agricultural ecosystem. Built with Flutter for cross-platform compatibility, the app serves as a one-stop solution for farmers, agricultural workers, equipment owners, shop owners, and crop buyers.
@@ -213,9 +236,9 @@ Each user role has a customized dashboard with relevant features and tools, ensu
     slug: 'bill-urai',
     title: 'Bill-Urai',
     shortName: 'Bill-Urai',
-    mission: 'MISSION-04',
+    badge: 'BARCODE POS',
     color: '#f87171',
-    icon: 'fas fa-shopping-cart',
+    icon: ShoppingCart,
     pBg: 'radial-gradient(circle at 30% 30%, #fecaca, #f87171, #991b1b)',
     description: 'Flutter billing app with barcode scanning and persistent app state.',
     fullDescription: `The Bill-Urai app is a modern point-of-sale solution designed for retail environments. Built with Flutter, it provides a fast and efficient way to process customer purchases using barcode scanning technology.
@@ -251,9 +274,9 @@ Using Hive for local storage, the app ensures that billing operations continue u
     slug: 'virundhu',
     title: 'Virundhu',
     shortName: 'Virundhu',
-    mission: 'MISSION-05',
+    badge: 'REALTIME SUPABASE',
     color: '#fb923c',
-    icon: 'fas fa-utensils',
+    icon: UtensilsCrossed,
     pBg: 'radial-gradient(circle at 30% 30%, #ffedd5, #fb923c, #9a3412)',
     description: 'Premium restaurant food ordering & social dining experience.',
     fullDescription: `Virundhu is a premium food ordering mobile application designed to enhance the social dining experience. Built with Flutter and integrated with Supabase for real-time backend updates, the app allows users to order food, track delivery status, and organize social dining tables with friends.
@@ -288,9 +311,9 @@ The application features real-time cart synchronization, rich animated component
     slug: 'exports-portfolio',
     title: 'Exports Portfolio',
     shortName: 'Exports',
-    mission: 'MISSION-06',
+    badge: 'FULL STACK WEB',
     color: '#facc15',
-    icon: 'fas fa-globe',
+    icon: Globe,
     pBg: 'radial-gradient(circle at 30% 30%, #fef9c3, #facc15, #854d0e)',
     description: 'Professional business exports website with product listings and inquiries.',
     fullDescription: `A professional, production-ready website designed for a business export company. It allows buyers to browse catalog listings, view detailed product information, and submit inquiry forms directly to the business administration team. Optimised for performance and SEO using Next.js.`,
@@ -321,9 +344,9 @@ The application features real-time cart synchronization, rich animated component
     slug: 'suzhi-cpi-tracker',
     title: 'Suzhi CPI Tracker',
     shortName: 'Suzhi',
-    mission: 'MISSION-07',
+    badge: 'CPI ANALYTICS',
     color: '#60a5fa',
-    icon: 'fas fa-chart-bar',
+    icon: BarChart3,
     pBg: 'radial-gradient(circle at 30% 30%, #dbeafe, #60a5fa, #1e3a8a)',
     description: 'Flutter app for tracking Consumer Price Index data with a clean UI.',
     fullDescription: `Suzhi CPI Tracker is a utility application designed to track and display Consumer Price Index statistics in a clear, interactive format. Using Flutter and Provider for state management, it visualizes complex economical graphs for users.`,
@@ -368,14 +391,6 @@ export default function Projects() {
     return () => window.removeEventListener('resize', handleResize)
   }, [])
 
-  // Background stars data
-  const stars = useMemo(() => Array.from({ length: 45 }).map(() => ({
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    s: Math.random() * 2 + 1,
-    o: Math.random() * 0.4 + 0.2
-  })), [])
-
   const filteredProjects = useMemo(() => {
     setActiveIndex(0) // Reset active slide when changing filter
     if (filter === 'all') return PROJECTS
@@ -397,61 +412,44 @@ export default function Projects() {
   return (
     <section 
       id="projects" 
-      className="min-h-screen py-32 relative overflow-hidden bg-[#020617] flex flex-col justify-center"
+      className="py-36 relative overflow-hidden bg-black flex flex-col justify-center border-t border-white/5"
     >
-      {/* 🌌 Cosmic Background */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-blue-600/5 blur-[120px] rounded-full" />
-        <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-purple-600/5 blur-[150px] rounded-full" />
-        
-        {stars.map((s, i) => (
-          <div key={i} className="absolute rounded-full bg-white animate-pulse"
-            style={{ 
-              top: `${s.y}%`, left: `${s.x}%`, 
-              width: s.s, height: s.s, opacity: s.o,
-              animationDuration: `${Math.random() * 3 + 2}s`
-            }} 
-          />
-        ))}
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         
         {/* Section Header */}
         <div className="text-center mb-12">
-          <span className="inline-flex items-center gap-2 px-5 py-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full text-sm font-medium mb-6">
-            <i className="fas fa-layer-group text-white"></i>
-            <span className="text-gray-300">Space Deck Carousel</span>
-          </span>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">
-            Project <span className="text-gray-400">Galaxy</span>
+          <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 tracking-tight">
+            Featured <span className="text-gray-400">Projects</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            Swipe or slide through the 3D projection grid, and select a card to activate warp speed case studies.
+            Explore interactive architecture walkthroughs and production case studies across AI, mobile, and web applications.
           </p>
         </div>
 
         {/* Category Filters */}
         <div className="flex flex-wrap justify-center gap-3 mb-16">
           {[
-            { id: 'all', label: 'All Projects', icon: 'fas fa-border-all' },
-            { id: 'ai', label: 'AI & Python', icon: 'fas fa-brain' },
-            { id: 'mobile', label: 'Mobile (Flutter)', icon: 'fas fa-mobile-alt' },
-            { id: 'web', label: 'Web & Others', icon: 'fas fa-globe' }
-          ].map((btn) => (
-            <button
-              key={btn.id}
-              onClick={() => setFilter(btn.id as any)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 border ${
-                filter === btn.id
-                  ? 'bg-white text-black border-white shadow-lg shadow-white/10'
-                  : 'bg-white/5 text-gray-400 border-white/10 hover:text-white hover:border-white/20'
-              }`}
-            >
-              <i className={btn.icon}></i>
-              {btn.label}
-            </button>
-          ))}
+            { id: 'all', label: 'All Projects', icon: LayoutGrid },
+            { id: 'ai', label: 'AI & Python', icon: Brain },
+            { id: 'mobile', label: 'Mobile (Flutter)', icon: Smartphone },
+            { id: 'web', label: 'Web & Others', icon: Globe }
+          ].map((btn) => {
+            const FilterIcon = btn.icon
+            return (
+              <button
+                key={btn.id}
+                onClick={() => setFilter(btn.id as any)}
+                className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 border ${
+                  filter === btn.id
+                    ? 'bg-white text-black border-white shadow-lg shadow-white/10'
+                    : 'bg-white/5 text-gray-400 border-white/10 hover:text-white hover:border-white/20'
+                }`}
+              >
+                <FilterIcon className="w-4 h-4" />
+                {btn.label}
+              </button>
+            )
+          })}
         </div>
 
         {/* ── 3D Cover Flow Slider Container ── */}
@@ -483,6 +481,7 @@ export default function Projects() {
               const opacityVal = offset === 0 ? 1 : (isMobile ? 0 : Math.max(0.6 - absOffset * 0.15, 0.15))
               const xVal = offset === 0 ? 0 : (isMobile ? offset * 320 : offset * 260 + (offset > 0 ? 80 : -80))
               const zIndexVal = 100 - absOffset
+              const CardIcon = p.icon
 
               return (
                 <motion.div
@@ -516,12 +515,12 @@ export default function Projects() {
                   <div>
                     {/* Card Header */}
                     <div className="flex justify-between items-center mb-6">
-                      <span className="text-xs font-mono tracking-widest text-gray-500 uppercase">{p.mission}</span>
+                      <span className="text-xs font-mono tracking-widest text-emerald-400 font-semibold px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase">{p.badge}</span>
                       <div 
                         className="w-10 h-10 rounded-xl flex items-center justify-center text-white border"
                         style={{ borderColor: `${p.color}40`, background: `${p.color}10` }}
                       >
-                        <i className={p.icon} />
+                        <CardIcon className="w-5 h-5" />
                       </div>
                     </div>
 
@@ -549,7 +548,7 @@ export default function Projects() {
                         className="w-full py-3 bg-white text-black font-semibold rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-lg shadow-white/5"
                       >
                         <span>Explore Case Study</span>
-                        <i className="fas fa-chevron-right text-xs" />
+                        <ChevronRight className="w-4 h-4" />
                       </button>
                     ) : (
                       <div className="text-center text-xs text-gray-500 font-medium">Click to Center Slide</div>
@@ -589,12 +588,10 @@ export default function Projects() {
                 className="absolute inset-0 bg-black/85 backdrop-blur-md z-0"
               />
 
-
-
               {/* Seamless Morph Container */}
               <motion.div
                 layoutId={`card-${selectedProject.slug}`}
-                className="relative max-w-4xl w-full bg-[#0b0f19]/90 backdrop-blur-2xl rounded-[2rem] border border-white/10 overflow-hidden flex flex-col md:flex-row z-10 shadow-2xl max-h-[85vh] md:max-h-[80vh]"
+                className="relative max-w-4xl w-full bg-black/95 backdrop-blur-2xl rounded-[2rem] border border-white/10 overflow-hidden flex flex-col md:flex-row z-10 shadow-2xl max-h-[85vh] md:max-h-[80vh]"
               >
                 {/* Close Button */}
                 <button
@@ -602,14 +599,14 @@ export default function Projects() {
                   className="absolute top-6 right-6 w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:scale-110 hover:rotate-90 transition-all duration-300 z-50"
                   aria-label="Close Case Study"
                 >
-                  <i className="fas fa-times"></i>
+                  <X className="w-5 h-5" />
                 </button>
 
                 {/* Left Side: Dynamic Visual Element */}
                 <div 
                   className="w-full md:w-2/5 p-8 flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10"
                   style={{
-                    background: `linear-gradient(135deg, rgba(2,6,23,0.95) 0%, rgba(15,23,42,0.95) 100%)`
+                    background: `linear-gradient(135deg, rgba(15,15,15,0.95) 0%, rgba(0,0,0,0.95) 100%)`
                   }}
                 >
                   <div className="absolute inset-0 z-0 flex items-center justify-center">
@@ -622,8 +619,8 @@ export default function Projects() {
                   </div>
 
                   <div className="relative z-10 text-center md:text-left">
-                    <span className="text-xs font-mono tracking-widest text-gray-500 uppercase block mb-4">
-                      {selectedProject.mission}
+                    <span className="text-xs font-mono tracking-widest text-emerald-400 font-semibold px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md uppercase inline-block mb-4">
+                      {selectedProject.badge}
                     </span>
                     
                     <div className="w-24 h-24 rounded-full mx-auto my-8 relative flex items-center justify-center animate-bounce shadow-xl"
@@ -633,7 +630,10 @@ export default function Projects() {
                         animationDuration: '5s'
                       }}
                     >
-                      <i className={`${selectedProject.icon} text-white/80 text-4xl`} />
+                      {(() => {
+                        const ModalIcon = selectedProject.icon
+                        return <ModalIcon className="w-10 h-10 text-white/90" />
+                      })()}
                     </div>
 
                     <h3 className="text-3xl font-display font-bold text-center text-white mb-2">
@@ -690,7 +690,7 @@ export default function Projects() {
                       <div className="grid sm:grid-cols-2 gap-3">
                         {selectedProject.features.map((feat, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <i className="fas fa-check-circle text-white mt-1 text-xs" />
+                            <CheckCircle2 className="w-4 h-4 text-white mt-0.5 shrink-0" />
                             <span className="text-gray-300 text-sm leading-relaxed">{feat}</span>
                           </div>
                         ))}
@@ -702,7 +702,7 @@ export default function Projects() {
                       <div className="space-y-3">
                         {selectedProject.challenges.map((ch, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <i className="fas fa-cog text-gray-500 mt-1 text-xs" />
+                            <Settings className="w-4 h-4 text-gray-500 mt-0.5 shrink-0" />
                             <span className="text-gray-300 text-sm leading-relaxed">{ch}</span>
                           </div>
                         ))}
@@ -714,7 +714,7 @@ export default function Projects() {
                       <div className="space-y-3">
                         {selectedProject.outcomes.map((out, idx) => (
                           <div key={idx} className="flex items-start gap-2.5">
-                            <i className="fas fa-chart-line text-white mt-1 text-xs" />
+                            <TrendingUp className="w-4 h-4 text-white mt-0.5 shrink-0" />
                             <span className="text-gray-300 text-sm leading-relaxed">{out}</span>
                           </div>
                         ))}
@@ -722,15 +722,26 @@ export default function Projects() {
                     </div>
 
                     <div className="pt-6 border-t border-white/10 flex flex-wrap gap-4">
+                      {selectedProject.github && (
+                        <a 
+                          href={selectedProject.github} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="px-6 py-3.5 bg-white/5 border border-white/10 hover:border-white/20 text-white font-semibold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
+                        >
+                          <Github className="w-4 h-4" />
+                          <span>View Code</span>
+                        </a>
+                      )}
                       {selectedProject.demo && (
                         <a 
                           href={selectedProject.demo} 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="px-6 py-3.5 bg-white/5 border border-white/10 hover:border-white/20 text-white font-semibold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
+                          className="px-6 py-3.5 bg-white text-black font-semibold rounded-xl hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 shadow-lg shadow-white/10"
                         >
-                          <i className="fas fa-play text-sm" />
-                          <span>View Demo</span>
+                          <ExternalLink className="w-4 h-4" />
+                          <span>View Live Demo</span>
                         </a>
                       )}
                     </div>

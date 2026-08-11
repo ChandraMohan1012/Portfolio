@@ -1,14 +1,30 @@
-'use client'
-
-import { useParams, useRouter } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import {
+  TrendingUp,
+  Sprout,
+  Users,
+  ShoppingCart,
+  ArrowLeft,
+  Calendar,
+  Clock,
+  User,
+  Play,
+  ExternalLink,
+  Code2,
+  Info,
+  CheckCircle2,
+  Cog,
+  Trophy,
+  Sparkles
+} from 'lucide-react'
 
-// Project data - in a real app, this would come from a database or API
+// Project data structure
 const projectsData: Record<string, any> = {
   'intelligent-trading-system': {
     title: 'Intelligent Trading System',
-    icon: 'fas fa-chart-line',
+    icon: TrendingUp,
     status: 'Completed',
     gradient: 'from-white to-gray-300',
     description: 'Python-based AI trading analysis using ML models and sentiment insights. Applied prompt engineering for signal explanation, decision reasoning, and automated reporting.',
@@ -54,7 +70,7 @@ The system uses prompt engineering techniques to generate human-readable explana
   },
   'soilmate': {
     title: 'SoilMate: Smart Crop System',
-    icon: 'fas fa-seedling',
+    icon: Sprout,
     status: 'Completed',
     gradient: 'from-gray-200 to-white',
     description: 'AI-based system for crop, fertilizer, and crop health recommendations using soil data. Implemented ANN, Random Forest, and CNN with explainable AI via Flask and CLI tools.',
@@ -100,7 +116,7 @@ SoilMate empowers farmers with scientific insights, helping them optimize crop y
   },
   'agroconnect': {
     title: 'AgroConnect',
-    icon: 'fas fa-users',
+    icon: Users,
     status: 'Completed',
     gradient: 'from-white to-gray-400',
     description: 'Multi-role Flutter app connecting farmers, workers, equipment holders, shop owners, and buyers. Role-based dashboards with weather updates, rentals, crop sales, hiring, and offline support.',
@@ -148,7 +164,7 @@ Each user role has a customized dashboard with relevant features and tools, ensu
   },
   'bill-urai': {
     title: 'Bill-Urai',
-    icon: 'fas fa-shopping-cart',
+    icon: ShoppingCart,
     status: 'Completed',
     gradient: 'from-gray-300 to-white',
     description: 'Flutter-based billing app with barcode scanning and real-time product total calculation. Hive-powered offline storage for billing data and app state persistence.',
@@ -198,30 +214,40 @@ Using Hive for local storage, the app ensures that billing operations continue u
   }
 }
 
-export default function ProjectDetail() {
-  const params = useParams()
-  const router = useRouter()
-  const slug = params.slug as string
-  const [isVisible, setIsVisible] = useState(false)
+export function generateStaticParams() {
+  return Object.keys(projectsData).map((slug) => ({
+    slug,
+  }))
+}
 
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const project = projectsData[params.slug]
+  if (!project) {
+    return {
+      title: 'Project Not Found | Chandra Mohan',
+      description: 'The requested project could not be found.'
+    }
+  }
 
-  const project = projectsData[slug]
+  return {
+    title: `${project.title} | Chandra Mohan Portfolio`,
+    description: project.description,
+    openGraph: {
+      title: `${project.title} | Chandra Mohan`,
+      description: project.description,
+      type: 'article'
+    }
+  }
+}
+
+export default function ProjectDetail({ params }: { params: { slug: string } }) {
+  const project = projectsData[params.slug]
 
   if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-white mb-4">Project Not Found</h1>
-          <Link href="/#projects" className="text-gray-400 hover:text-white transition-colors">
-            ← Back to Projects
-          </Link>
-        </div>
-      </div>
-    )
+    notFound()
   }
+
+  const ProjectIcon = project.icon
 
   return (
     <div className="min-h-screen pt-24 pb-16">
@@ -233,25 +259,21 @@ export default function ProjectDetail() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Back button */}
-        <div className={`mb-8 transition-all duration-700 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
-        }`}>
+        <div className="mb-8">
           <Link 
             href="/#projects"
             className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors duration-300"
           >
-            <i className="fas fa-arrow-left"></i>
+            <ArrowLeft className="w-4 h-4" />
             <span>Back to Projects</span>
           </Link>
         </div>
 
         {/* Project header */}
-        <div className={`mb-12 transition-all duration-700 delay-100 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="mb-12">
           <div className="flex items-start gap-6 mb-6">
             <div className={`w-20 h-20 bg-gradient-to-br ${project.gradient} rounded-2xl flex items-center justify-center shadow-lg`}>
-              <i className={`${project.icon} text-3xl text-black`}></i>
+              <ProjectIcon className="w-10 h-10 text-black" />
             </div>
             <div className="flex-1">
               <h1 className="text-4xl md:text-5xl font-bold text-white mb-3">
@@ -259,15 +281,15 @@ export default function ProjectDetail() {
               </h1>
               <div className="flex flex-wrap gap-4 text-sm text-gray-400">
                 <span className="flex items-center gap-2">
-                  <i className="fas fa-calendar"></i>
+                  <Calendar className="w-4 h-4" />
                   {project.year}
                 </span>
                 <span className="flex items-center gap-2">
-                  <i className="fas fa-clock"></i>
+                  <Clock className="w-4 h-4" />
                   {project.duration}
                 </span>
                 <span className="flex items-center gap-2">
-                  <i className="fas fa-user"></i>
+                  <User className="w-4 h-4" />
                   {project.role}
                 </span>
               </div>
@@ -281,28 +303,24 @@ export default function ProjectDetail() {
 
         {/* Demo Section */}
         {project.demo && (
-          <div className={`mb-12 transition-all duration-700 delay-100 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}>
+          <div className="mb-12">
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-white/20 to-gray-300/20 backdrop-blur-xl border border-white/30 rounded-2xl hover:border-white/50 hover:from-white/30 hover:to-gray-300/30 transition-all duration-300 text-white font-semibold group"
             >
-              <i className="fas fa-play text-lg group-hover:scale-110 transition-transform duration-300"></i>
+              <Play className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
               <span>View Demo on Google Drive</span>
-              <i className="fas fa-external-link-alt text-sm group-hover:translate-x-1 transition-transform duration-300"></i>
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
             </a>
           </div>
         )}
 
         {/* Technologies */}
-        <div className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 transition-all duration-700 delay-200 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-            <i className="fas fa-code text-gray-400"></i>
+            <Code2 className="w-6 h-6 text-gray-400" />
             Technologies Used
           </h2>
           <div className="flex flex-wrap gap-3">
@@ -318,11 +336,9 @@ export default function ProjectDetail() {
         </div>
 
         {/* Full description */}
-        <div className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 transition-all duration-700 delay-300 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-            <i className="fas fa-info-circle text-gray-400"></i>
+            <Info className="w-6 h-6 text-gray-400" />
             Project Overview
           </h2>
           <div className="text-gray-300 leading-relaxed whitespace-pre-line">
@@ -331,17 +347,15 @@ export default function ProjectDetail() {
         </div>
 
         {/* Features */}
-        <div className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 transition-all duration-700 delay-400 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <i className="fas fa-star text-gray-400"></i>
+            <Sparkles className="w-6 h-6 text-gray-400" />
             Key Features
           </h2>
           <div className="grid md:grid-cols-2 gap-4">
             {project.features.map((feature: string, index: number) => (
               <div key={index} className="flex items-start gap-3">
-                <i className="fas fa-check-circle text-white mt-1"></i>
+                <CheckCircle2 className="w-5 h-5 text-white shrink-0 mt-0.5" />
                 <span className="text-gray-300">{feature}</span>
               </div>
             ))}
@@ -349,17 +363,15 @@ export default function ProjectDetail() {
         </div>
 
         {/* Challenges */}
-        <div className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 transition-all duration-700 delay-500 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <i className="fas fa-exclamation-triangle text-gray-400"></i>
+            <Cog className="w-6 h-6 text-gray-400" />
             Technical Challenges
           </h2>
           <div className="space-y-3">
             {project.challenges.map((challenge: string, index: number) => (
               <div key={index} className="flex items-start gap-3">
-                <i className="fas fa-cog text-gray-400 mt-1"></i>
+                <Cog className="w-5 h-5 text-gray-400 shrink-0 mt-0.5" />
                 <span className="text-gray-300">{challenge}</span>
               </div>
             ))}
@@ -367,17 +379,15 @@ export default function ProjectDetail() {
         </div>
 
         {/* Outcomes */}
-        <div className={`bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8 transition-all duration-700 delay-600 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-        }`}>
+        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 mb-8">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
-            <i className="fas fa-trophy text-gray-400"></i>
+            <Trophy className="w-6 h-6 text-gray-400" />
             Outcomes & Impact
           </h2>
           <div className="space-y-3">
             {project.outcomes.map((outcome: string, index: number) => (
               <div key={index} className="flex items-start gap-3">
-                <i className="fas fa-chart-line text-white mt-1"></i>
+                <TrendingUp className="w-5 h-5 text-white shrink-0 mt-0.5" />
                 <span className="text-gray-300">{outcome}</span>
               </div>
             ))}

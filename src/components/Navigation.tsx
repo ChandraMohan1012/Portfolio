@@ -1,6 +1,15 @@
-﻿'use client'
+'use client'
 
 import { useState, useEffect } from 'react'
+import { Home, User, Sparkles, Rocket, Mail, Briefcase } from 'lucide-react'
+
+const NAV_LINKS = [
+  { href: '#home', label: 'Home', icon: Home },
+  { href: '#about', label: 'About', icon: User },
+  { href: '#skills', label: 'Skills', icon: Sparkles },
+  { href: '#projects', label: 'Projects', icon: Rocket },
+  { href: '#contact', label: 'Contact', icon: Mail },
+]
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -29,14 +38,6 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navLinks = [
-    { href: '#home', label: 'Home', icon: 'fas fa-home' },
-    { href: '#about', label: 'About', icon: 'fas fa-user-astronaut' },
-    { href: '#skills', label: 'Skills', icon: 'fas fa-meteor' },
-    { href: '#projects', label: 'Projects', icon: 'fas fa-rocket' },
-    { href: '#contact', label: 'Contact', icon: 'fas fa-satellite' },
-  ]
-
   return (
     <nav
       className={`fixed top-0 w-full z-50 transition-all duration-500 ${
@@ -60,8 +61,9 @@ const Navigation = () => {
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-1 bg-white/5 backdrop-blur-xl rounded-full px-2 py-2 border border-white/10">
-            {navLinks.map((link) => {
+            {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.slice(1)
+              const IconComponent = link.icon
               return (
                 <li key={link.href}>
                   <a
@@ -72,7 +74,7 @@ const Navigation = () => {
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
-                    <i className={`${link.icon} text-xs ${isActive ? 'text-white' : ''}`}></i>
+                    <IconComponent className={`w-4 h-4 ${isActive ? 'text-white' : ''}`} />
                     {link.label}
                   </a>
                 </li>
@@ -85,7 +87,7 @@ const Navigation = () => {
             href="#contact"
             className="hidden md:flex items-center gap-2 px-5 py-2 bg-gradient-to-r from-white to-gray-300 text-black text-sm font-semibold rounded-full hover:shadow-lg hover:shadow-white/20 transition-all duration-300 hover:scale-105"
           >
-            <i className="fas fa-briefcase text-xs"></i>
+            <Briefcase className="w-4 h-4" />
             Hire Me
           </a>
 
@@ -121,8 +123,9 @@ const Navigation = () => {
         }`}>
           <div className="bg-black/90 backdrop-blur-xl rounded-2xl border border-white/10 p-4">
             <ul className="space-y-2">
-              {navLinks.map((link) => {
+              {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href.slice(1)
+                const IconComponent = link.icon
                 return (
                   <li key={link.href}>
                     <a
@@ -134,7 +137,7 @@ const Navigation = () => {
                       }`}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
-                      <i className={`${link.icon} w-5 ${isActive ? 'text-white' : ''}`}></i>
+                      <IconComponent className={`w-5 h-5 ${isActive ? 'text-white' : ''}`} />
                       {link.label}
                     </a>
                   </li>

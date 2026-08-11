@@ -1,6 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { User, Brain, Smartphone, Code2, Rocket, Target, Database, Briefcase } from 'lucide-react'
+
+const HIGHLIGHTS = [
+  { icon: Brain, label: 'AI/ML Expert', value: 'Deep Learning' },
+  { icon: Smartphone, label: 'Mobile Dev', value: 'Flutter' },
+  { icon: Code2, label: 'Languages', value: 'Python, Dart' },
+  { icon: Rocket, label: 'Projects', value: '10+ Shipped' },
+]
 
 const About = () => {
   const [isVisible, setIsVisible] = useState(false)
@@ -27,37 +35,24 @@ const About = () => {
     }
   }, [])
 
-  const highlights = [
-    { icon: 'fas fa-brain', label: 'AI/ML Expert', value: 'Deep Learning' },
-    { icon: 'fas fa-mobile-alt', label: 'Mobile Dev', value: 'Flutter' },
-    { icon: 'fas fa-code', label: 'Languages', value: 'Python, Dart' },
-    { icon: 'fas fa-rocket', label: 'Projects', value: '10+ Shipped' },
-  ]
-
   return (
     <section 
       id="about" 
-      className="py-32 relative overflow-hidden"
+      className="py-20 relative overflow-hidden bg-black border-t border-white/5"
       ref={ref}
     >
-      {/* Minimalist background */}
+      {/* Background accent */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-1/3 -left-40 w-[400px] h-[400px] bg-gray-300/5 rounded-full blur-[100px]"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] border border-white/5 rounded-full"></div>
+        <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-white/[0.02] rounded-full blur-[120px]"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className={`text-center mb-20 transition-all duration-700 ${
+        <div className={`text-center mb-16 transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}>
-          <span className="inline-flex items-center gap-2 px-5 py-2 bg-white/5 backdrop-blur-xl border border-white/10 rounded-full text-sm font-medium mb-6">
-            <i className="fas fa-user text-white"></i>
-            <span className="text-gray-300">Who Am I</span>
-          </span>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-6">
-            About <span className="text-gray-300">Me</span>
+          <h2 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 tracking-tight">
+            About <span className="text-gray-400">Me</span>
           </h2>
         </div>
         
@@ -67,45 +62,38 @@ const About = () => {
             isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
           }`} style={{ transitionDelay: '200ms' }}>
             <div className="relative flex justify-center">
-              {/* Outer glow ring */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-80 h-80 border border-white/10 rounded-full animate-spin-slow" style={{ animationDuration: '30s' }}></div>
-              </div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-96 h-96 border border-white/5 rounded-full animate-spin-slow" style={{ animationDuration: '40s', animationDirection: 'reverse' }}></div>
-              </div>
               
               {/* Main avatar */}
               <div className="relative group">
-                <div className="absolute -inset-4 bg-gradient-to-r from-white/30 via-gray-300/30 to-white/30 rounded-3xl blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-                <div className="relative w-72 h-72 bg-gradient-to-br from-white via-gray-200 to-gray-400 rounded-3xl flex items-center justify-center overflow-hidden group-hover:scale-105 transition-all duration-500">
+                <div className="relative w-72 h-72 bg-gradient-to-br from-white via-gray-200 to-gray-400 rounded-2xl flex items-center justify-center overflow-hidden shadow-2xl">
                   <span className="text-8xl font-display font-bold text-black/90">CM</span>
-                  {/* Shine effect */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
               </div>
 
-              {/* Floating elements */}
-              <div className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br from-white to-gray-300 rounded-2xl flex items-center justify-center animate-float shadow-lg shadow-white/10">
-                <i className="fas fa-code text-2xl text-black"></i>
+              {/* Badges */}
+              <div className="absolute -top-4 -right-4 w-14 h-14 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                <Code2 className="w-7 h-7 text-black" />
               </div>
-              <div className="absolute -bottom-4 -left-4 w-14 h-14 bg-gradient-to-br from-gray-200 to-white rounded-2xl flex items-center justify-center animate-float-reverse shadow-lg shadow-white/10">
-                <i className="fas fa-brain text-xl text-black"></i>
+              <div className="absolute -bottom-4 -left-4 w-14 h-14 bg-gray-200 rounded-xl flex items-center justify-center shadow-lg">
+                <Brain className="w-7 h-7 text-black" />
               </div>
             </div>
 
             {/* Stats row */}
-            <div className="flex justify-center gap-4 mt-12">
-              {highlights.map((item, index) => (
-                <div 
-                  key={index}
-                  className="flex flex-col items-center p-4 bg-white/5 backdrop-blur-xl rounded-xl border border-white/10"
-                >
-                  <i className={`${item.icon} text-white text-lg mb-2`}></i>
-                  <span className="text-white font-semibold text-sm">{item.value}</span>
-                  <span className="text-gray-500 text-xs">{item.label}</span>
-                </div>
-              ))}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-12">
+              {HIGHLIGHTS.map((item, index) => {
+                const IconComponent = item.icon
+                return (
+                  <div 
+                    key={index}
+                    className="flex flex-col items-center p-3.5 bg-white/5 rounded-xl border border-white/10"
+                  >
+                    <IconComponent className="w-5 h-5 text-white mb-1.5" />
+                    <span className="text-white font-semibold text-xs text-center">{item.value}</span>
+                    <span className="text-gray-400 text-[11px] text-center">{item.label}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
           
@@ -113,40 +101,40 @@ const About = () => {
           <div className={`space-y-6 transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'
           }`} style={{ transitionDelay: '400ms' }}>
-            <div className="space-y-6">
-              <div className="p-6 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-gradient-to-br from-white to-gray-300 rounded-xl flex items-center justify-center">
-                    <i className="fas fa-crosshairs text-black"></i>
+            <div className="space-y-4">
+              <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/10">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
+                    <Target className="w-5 h-5 text-black" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">Mission Statement</h3>
+                  <h3 className="text-lg font-semibold text-white">Focus & Specialization</h3>
                 </div>
-                <p className="text-gray-400 leading-relaxed">
-                  I&apos;m a <span className="text-white font-semibold">Prompt Engineer and AI Developer</span> navigating the cosmos of Python, NLP, Generative AI, and AI-assisted application development. I specialize in creating structured prompts, optimizing LLM reasoning, and using AI tools to design, debug, and build stellar applications.
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  I&apos;m a <span className="text-white font-semibold">Prompt Engineer and AI Developer</span> navigating Python, NLP, Generative AI, and AI-assisted application development. I specialize in crafting structured prompts, optimizing LLM reasoning, and deploying data-driven applications.
                 </p>
               </div>
 
-              <div className="p-6 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-gradient-to-br from-gray-200 to-white rounded-xl flex items-center justify-center">
-                    <i className="fas fa-database text-black"></i>
+              <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/10">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
+                    <Database className="w-5 h-5 text-black" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">Exploration Log</h3>
+                  <h3 className="text-lg font-semibold text-white">Technical Background</h3>
                 </div>
-                <p className="text-gray-400 leading-relaxed">
-                  I&apos;ve developed multiple real-world systems in agriculture, billing automation, and trading analytics. My expertise spans across Python, SQL, and Flutter with Hive and Supabase for building data-driven and mobile applications. Strong foundation in NLP, sentiment analysis, data analysis, and model fine-tuning.
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  I&apos;ve developed real-world systems in agriculture, retail billing, and trading analytics. My stack spans Python, SQL, and Flutter with Hive and Supabase. Solid experience with NLP, sentiment analysis, and model fine-tuning.
                 </p>
               </div>
 
-              <div className="p-6 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-gradient-to-br from-white to-gray-300 rounded-xl flex items-center justify-center">
-                    <i className="fas fa-briefcase text-black"></i>
+              <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/10">
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="w-9 h-9 bg-white rounded-lg flex items-center justify-center">
+                    <Briefcase className="w-5 h-5 text-black" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">Experience</h3>
+                  <h3 className="text-lg font-semibold text-white">Industry Experience</h3>
                 </div>
-                <p className="text-gray-400 leading-relaxed">
-                  Professional experience at <span className="text-white">Crescent Moon Consulting Services</span> and <span className="text-white">ScableIndia Pvt. Ltd.</span> as a Software Developer, and <span className="text-white">GU DataLogic</span> as a Generative AI Intern. Worked on AI-driven product development, building reporting pipelines, and AI-assisted workflows.
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  Developer experience at <span className="text-white font-medium">Crescent Moon Consulting Services</span>, <span className="text-white font-medium">ScableIndia Pvt. Ltd.</span>, and <span className="text-white font-medium">GU DataLogic</span> as a Generative AI Intern focusing on AI product engineering and automated workflows.
                 </p>
               </div>
             </div>
