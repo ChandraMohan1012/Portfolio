@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="1499951360447-b19be8fe80f5.webp" as="image">
+<title>Software Developer & Freelancer | Portfolio</title>
+    <style>
+        :root {
+            --deep-teal: #103b3e;
+            --mid-teal: #14565a;
+            --aqua: #85ced1;
+            --light-aqua: #a9dfe0;
+            --cloud-bg: #f0eee9;
+            --mint-band: #d5f3ef;
+            --mint-pill: #d5f3ef;
+            --ink-dark: #102829;
+            --ink-muted: #506768;
+            --border-teal: #c1dcdb;
+            --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            font-family: var(--font-sans);
+            background: #ffffff;
+            color: var(--ink-dark);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           1. HERO SECTION (DEEP TEAL TO AQUA GRADIENT)
+           ========================================================= */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            min-height: 620px;
+            background:
+                radial-gradient(circle at 76% 42%, rgba(232, 175, 106, 0.92) 0%, rgba(168, 102, 46, 0.72) 34%, rgba(78, 36, 12, 0.96) 72%, #102829 100%),
+                linear-gradient(105deg, #102829 0%, #103b3e 46%, #85ced1 100%);
+            color: #ffffff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 44px 28px 44px;
+        }
+
+        /* Right-side Portrait with warm golden integration */
+        .hero-portrait-layer {
+            position: absolute;
+            right: -2%;
+            bottom: 0;
+            height: 94%;
+            width: 58%;
+            pointer-events: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            z-index: 1;
+        }
+
+        .hero-portrait-img {
+            height: 100%;
+            width: auto;
+            max-width: none;
+            object-fit: contain;
+            object-position: bottom right;
+            filter: saturate(1.06) contrast(1.04) sepia(0.12);
+            mask-image: linear-gradient(to left, black 62%, rgba(0, 0, 0, 0.7) 82%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to left, black 62%, rgba(0, 0, 0, 0.7) 82%, transparent 100%);
+        }
+
+        /* Soft warm ambient blend across bottom of hero */
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(7, 34, 36, 0.86) 0%, rgba(7, 34, 36, 0.52) 45%, rgba(7, 34, 36, 0.05) 75%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Top Navigation inside Hero */
+        .hero-nav {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            margin-bottom: 36px;
+        }
+
+        .nav-links-left {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            font-size: 12.5px;
+            font-weight: 400;
+            color: rgba(231, 255, 253, 0.85);
+        }
+
+        .nav-links-left a:hover {
+            color: #ffffff;
+        }
+
+        .brand-center {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .brand-sun-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 22%, rgba(255, 240, 220, 0.4) 65%, transparent 100%);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .nav-actions-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-member-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            color: #102829;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 5px 5px 16px;
+            border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-member-pill:hover {
+            transform: translateY(-1px);
+        }
+
+        .circle-arrow-dark {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #102829;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .btn-badge-88 {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #102829;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hero Main Grid */
+        .hero-body {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: end;
+            gap: 32px;
+            margin-top: 24px;
+        }
+
+        .hero-left-col {
+            max-width: 540px;
+        }
+
+        .eyebrow-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(20, 9, 3, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(231, 255, 253, 0.92);
+            margin-bottom: 22px;
+            backdrop-filter: blur(8px);
+        }
+
+        .hero-headline {
+            font-size: clamp(2.5rem, 4.4vw, 3.8rem);
+            font-weight: 500;
+            line-height: 1.07;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+
+        .hero-subcopy {
+            font-size: 13.5px;
+            font-weight: 400;
+            line-height: 1.55;
+            color: rgba(255, 245, 235, 0.8);
+            max-width: 390px;
+            margin-bottom: 28px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+
+        .btn-cta-cream {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #f0eee9;
+            color: #102829;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 5px 5px 5px 18px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-cta-cream:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-cta-glass {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 500;
+            padding: 5px 5px 5px 18px;
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            transition: background 0.2s ease;
+        }
+
+        .btn-cta-glass:hover {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .circle-arrow-light {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        /* 3 Mini Trust Badges */
+        .hero-trust-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 520px;
+        }
+
+        .trust-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .trust-icon {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .trust-title {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .trust-desc {
+            font-size: 10px;
+            line-height: 1.35;
+            color: rgba(255, 245, 235, 0.72);
+        }
+
+        /* Bottom-Right Floating Mood Check-In Card */
+        .hero-right-col {
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+        }
+
+        .mood-card {
+            width: 100%;
+            max-width: 318px;
+            padding: 16px 16px 14px 16px;
+            border-radius: 14px;
+            background: rgba(54, 30, 14, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+        }
+
+        .mood-title {
+            font-size: 12px;
+            font-weight: 500;
+            color: rgba(255, 250, 245, 0.94);
+            margin-bottom: 11px;
+        }
+
+        .mood-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .mood-pill {
+            font-size: 10.5px;
+            font-weight: 500;
+            color: rgba(231, 255, 253, 0.9);
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .mood-pill:hover,
+        .mood-pill.active {
+            background: #ffffff;
+            color: #102829;
+            border-color: #ffffff;
+        }
+
+        .mood-quote-box {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 10px;
+            line-height: 1.4;
+            color: rgba(231, 255, 253, 0.85);
+            text-align: center;
+        }
+
+        /* =========================================================
+           3. SECTION 2: CURVED PHOTO ARC + RADIAL TICK DIAL + ABOUT
+           ========================================================= */
+        .about-arc-section {
+            position: relative;
+            background: #ffffff;
+            --space:clamp(48px,6vw,88px);
+            padding:var(--space) 0 clamp(32px,4vw,56px);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .arc-stage {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: clamp(330px,32vw,460px);
+            margin: 0 auto;
+        }
+
+        /* Curved Photo Cards positioned along a wide circular arc */
+        .arc-cards-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .arc-photo-card {
+            position: absolute;
+            left: 50%;
+            top: 14px;
+            width: 176px;
+            height: 224px;
+            margin-left: -88px;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(16, 40, 41, 0.14);
+            border: 3px solid #ffffff;
+            background: #c1dcdb;
+            /* Wide radius pivot so taller cards span spaciously across full width */
+            transform-origin: 50% 880px;
+        }
+
+        .arc-photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @keyframes clockwise-arc {
+            0% { transform: rotate(-59.5deg); opacity: 0; }
+            12%, 88% { opacity: 1; }
+            100% { transform: rotate(59.5deg); opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .arc-photo-card {
+                animation: clockwise-arc 28s linear infinite;
+            }
+            .arc-photo-card:nth-child(1) { animation-delay: -2s; }
+            .arc-photo-card:nth-child(2) { animation-delay: -6s; }
+            .arc-photo-card:nth-child(3) { animation-delay: -10s; }
+            .arc-photo-card:nth-child(4) { animation-delay: -14s; }
+            .arc-photo-card:nth-child(5) { animation-delay: -18s; }
+            .arc-photo-card:nth-child(6) { animation-delay: -22s; }
+            .arc-photo-card:nth-child(7) { animation-delay: -26s; }
+        }
+
+        .arc-photo-card.pos-m3 { transform: rotate(-51deg); opacity: 0.92; }
+        .arc-photo-card.pos-m2 { transform: rotate(-34deg); }
+        .arc-photo-card.pos-m1 { transform: rotate(-17deg); }
+        .arc-photo-card.pos-0  { transform: rotate(0deg); }
+        .arc-photo-card.pos-p1 { transform: rotate(17deg); }
+        .arc-photo-card.pos-p2 { transform: rotate(34deg); }
+        .arc-photo-card.pos-p3 { transform: rotate(51deg); opacity: 0.92; }
+
+        /* Extra-Wide Radial Tick-Mark Dial Arch */
+        .radial-dial-svg {
+            position: absolute;
+            left: 50%;
+            top: 248px;
+            transform: translateX(-50%);
+            width: 1600px;
+            height: 760px;
+            pointer-events: none;
+        }
+
+        /* Centered About Content sitting spaciously inside the Arch */
+        .arc-center-content {
+            position: relative;
+            z-index: 5;
+            padding: 325px 18px 0;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .pill-light {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: #f0eee9;
+            border: 1px solid var(--border-teal);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #102829;
+            margin-bottom: 16px;
+        }
+
+        .about-heading {
+            font-size: clamp(1.85rem, 3.1vw, 2.55rem);
+            font-weight: 600;
+            line-height: 1.13;
+            letter-spacing: -0.025em;
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+        }
+
+        .about-subcopy {
+            font-size: 12.5px;
+            line-height: 1.6;
+            color: var(--ink-muted);
+            max-width: 410px;
+            margin: 0 auto 22px auto;
+        }
+
+        .btn-learn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--mint-pill);
+            color: var(--ink-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 5px 5px 18px;
+            border-radius: 999px;
+            transition: background 0.2s ease;
+        }
+
+        .btn-learn-more:hover {
+            background: #c1dcdb;
+        }
+
+        /* 4-Column Stats Strip */
+        .stats-row {
+            position: relative;
+            z-index: 5;
+            max-width: 780px;
+            margin: 44px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .stat-num {
+            font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: var(--ink-dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--ink-muted);
+        }
+
+        /* =========================================================
+           4. SECTION 3: HOW HAVENLY WORK (WARM CREAM BAND)
+           ========================================================= */
+        .how-it-works-section {
+            background: var(--mint-band);
+            padding: 56px 44px 72px 44px;
+        }
+
+        .how-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .how-heading {
+            font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+            font-weight: 600;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--ink-dark);
+            max-width: 380px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-section {
+                padding: 20px 22px 28px 22px;
+            }
+            .hero-body {
+                grid-template-columns: 1fr;
+            }
+            .hero-trust-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-right-col {
+                justify-content: flex-start;
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    
+        .arc-photo-card { pointer-events:auto; cursor:zoom-in; padding:0; z-index:6 }
+        .arc-photo-card:focus-visible { outline:3px solid #103b3e }
+        .arc-cards-layer.paused .arc-photo-card { animation-play-state:paused }
+        html:has(#viewer[open]) { overflow:hidden }
+        #viewer {
+            margin:auto; padding:0; border:0; background:transparent;
+            overflow:visible; width:min(43vw,60dvh,410px); aspect-ratio:11/14;
+        }
+        #viewer::backdrop { background:rgb(10 35 37 / 67%); backdrop-filter:blur(5px) }
+        #viewer img {
+            display:block; width:100%; height:100%; position:absolute; inset:0;
+            object-fit:cover; border:5px solid white; border-radius:28px;
+            background:#c1dcdb; box-shadow:0 24px 68px #0005;
+        }
+        #viewer button {
+            position:absolute; top:14px; right:14px; width:42px; height:42px;
+            border:0; border-radius:50%; background:white; color:#102829;
+            font:26px/1 sans-serif; cursor:pointer; box-shadow:0 2px 12px #0002;
+        }
+    
+        #viewer img { z-index:1; transition:translate .52s cubic-bezier(.22,.75,.24,1) }
+        #viewer.expanded img { translate:-50% 0; border:0; border-radius:26px 0 0 26px; box-shadow:none }
+        #viewer article {
+            position:absolute; inset:0 auto 0 calc(50% - 2px); width:calc(105% + 2px); border-radius:0 26px 26px 0;
+            padding:clamp(24px,4vw,58px); padding-top:60px; overflow:auto;
+            background:#f0eee9; color:#102829; opacity:0; translate:-18% 0;
+            transition:opacity .2s, translate .36s; pointer-events:none;
+        }
+        #viewer.expanded article { opacity:1; translate:0; transition-delay:.14s; pointer-events:auto }
+        #viewer article header { margin-top:12%; font:600 11px sans-serif; letter-spacing:.18em; color:#506768 }
+        #viewer h2 { font:normal clamp(30px,3.2vw,49px)/1.06 Georgia,serif; margin:20px 0; letter-spacing:-.035em }
+        #viewer p { font-size:clamp(16px,1.3vw,19px); line-height:1.65; color:#506768 }
+        #viewer button { z-index:2; right:calc(-55% + 14px) }
+        @media(max-width:680px) and (orientation:portrait) {
+            #viewer { width:88vw; height:84dvh; aspect-ratio:auto }
+            #viewer img { height:52%; top:24% }
+            #viewer.expanded img { translate:0 -46.15%; border-radius:26px 26px 0 0 }
+            #viewer article { inset:48% 0 0; width:100%; padding:calc(4dvh + 20px) 24px 20px; border-radius:0 0 26px 26px }
+            #viewer article header { margin:0 }
+            #viewer h2 { margin:12px 0 }
+            #viewer button { right:14px }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            #viewer img, #viewer article { transition:none }
+        }
+    
+        .radial-dial-svg {clip-path:inset(0 0 max(0px, calc(1008px - clamp(330px,32vw,460px))) 0)}
+        .arc-stage {height:auto; scroll-margin-top:24px}
+        .story {width:min(1100px,88%); margin:0 auto calc(var(--space) - 14px); display:grid; grid-template-columns:46% 46%; gap:8%; align-items:center; text-align:left; scroll-margin-top:var(--space)}
+        .story figure {position:relative; isolation:isolate; aspect-ratio:1.14}
+        .story figure::before,.story figure::after {content:""; position:absolute; z-index:-1}
+        .story figure::before {inset:11% 3% 10% 14%; background:var(--aqua); transform:rotate(17deg); border-radius:24% 18% 28% 16%}
+        .story figure::after {inset:23% 36% 4% 0; background:var(--mint-band); border-radius:28%; transform:rotate(-12deg)}
+        .story figure img {position:absolute; inset:2% 9%; width:82%; height:96%; object-fit:cover; object-position:30% center; border-radius:32% 13% 24% 14%}
+        .story figcaption {position:absolute; left:-2%; bottom:12%; display:flex; align-items:center; gap:13px; background:white; box-shadow:0 10px 40px #103b3e22; padding:16px 20px; border-radius:17px}
+        .story figcaption span {background:var(--mid-teal); color:white; border-radius:50%; width:44px; text-align:center; font:28px/44px sans-serif}
+        .story strong {display:block; color:var(--deep-teal); font-size:clamp(22px,2vw,30px); margin-bottom:4px}
+        .story h2 {font-size:clamp(32px,3.55vw,50px); letter-spacing:-.04em}
+        .story h2 span {display:block; color:#14666a}
+        .story p {line-height:1.7; font-size:15px; color:var(--ink-muted)}
+        .facts,.story figcaption {color:var(--ink-muted); font-size:12px}
+        .facts {display:flex; justify-content:space-between; gap:12px; margin:24px 0 28px; padding-top:19px; border-top:1px solid var(--border-teal)}
+        .story a {background:var(--deep-teal); color:white; padding:13px 21px; font-size:14px}
+        .story a:hover {background:var(--mid-teal)}
+        .story a span {font-size:20px}
+        #check-in {scroll-margin:120px}
+        @media(max-width:800px){
+            .story {grid-template-columns:100%; gap:32px; max-width:500px}
+            .story figure {width:94%; margin:auto}
+            .story figcaption {padding:10px 14px}
+            .facts {font-size:11px}
+        }
+    </style><link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+<header class="hero-nav"><nav class="nav-links-left"><a href="#home">Home</a><a href="#about-more">About</a><a href="#projects">Projects</a><a href="#services">Services</a></nav>
+</header>
+<div class="hero-body"><div class="hero-left-col">
+<h1 class="hero-headline">Software Developer<br>&amp; Freelancer.</h1>
+<p class="hero-subcopy">I design and build websites, mobile apps and tools that help small teams get work done.</p>
+<div class="hero-cta-row"><a class="btn-cta-cream" href="#projects">View my work <span class="circle-arrow-dark">→</span></a></div>
+</div>
+</div></section>
+<section class="about-arc-section" id="about">
+        <div class="story" id="about-more">
+            <figure>
+                <img src="1497215728101-856f4ea42174.webp" alt="Sunlit workspace">
+</figure>
+<div class="intro"><h2 class="about-heading">From idea<span>to interface.</span></h2>
+<p>I work directly with clients to turn a rough brief into software. I start by mapping the steps a user takes, then build a working prototype so we can test the idea together.</p>
+<div class="facts"><div><strong>01</strong>Plan</div><div><strong>02</strong>Build</div><div><strong>03</strong>Launch</div></div>
+<a href="about.html" class="btn-learn-more">More about me →</a></div></div></section>
+<div id="journey"><div id="projects"></div><div class="scene"><section id="gallery">
+<div class="arc-stage" id="programs">
+            <!-- 7 Radially Tilted Photo Cards -->
+            <div class="arc-cards-layer">
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-m3">
+                    <img src="project0.webp" alt="Kanakkan" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-m2">
+                    <img src="project1.webp" alt="AgroConnect" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-m1">
+                    <img src="project2.webp" alt="BillUrai" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-0">
+                    <img src="project3.webp" alt="Kanavu Illam" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-p1">
+                    <img src="project4.webp" alt="SoilMate" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-p2">
+                    <img src="project5.webp" alt="Auto Trading" />
+                </button>
+                <button type="button" aria-haspopup="dialog" class="arc-photo-card pos-p3">
+                    <img src="project6.webp" alt="Phishing Agent" />
+                </button>
+            </div>
+
+            <!-- Precision Radial Tick-Mark Arc -->
+            <svg class="radial-dial-svg" viewBox="0 0 1600 760" id="radialDialSvg" aria-hidden="true"></svg>
+            <div class="arc-center-content">
+<button id="dial" type="button" aria-label="Turn to explore projects" title="Drag to rotate · Click to pause or resume · Arrow keys to step"><span class="rotor" aria-hidden="true"></span><span class="engraving">TURN TO<br>EXPLORE</span></button><p class="dial-caption">Every turn reveals a <strong>new creation.</strong></p></div></div></section>
+<section id="offer" class="band"><div class="offer-inner"><div class="offer-copy"><h2>Here’s what I can do for you.</h2><p>Choose a service to see what I’ll build.</p><button id="process">How I work →</button></div><div id="list"></div>
+<div id="service-detail" hidden>
+<button id="service-back">← All services</button>
+<div aria-live="polite" aria-atomic="true">
+<small></small><h2></h2><p></p><ul></ul>
+</div>
+<a href="#contact">Let’s talk →</a>
+</div></div></section>
+<div id="flight" aria-hidden="true"></div></div><div id="services"></div></div>
+<dialog id="service-info" aria-labelledby="service-title"><button aria-label="Close service">×</button><h2 id="service-title"></h2><p></p></dialog>
+<section id="reviews" class="band"><div class="split"><div><h2>What people say about my work.</h2><p>Sample profiles, ratings and reviews</p><button id="prev" aria-label="Previous review">←</button> <button id="forward" aria-label="Next review">→</button></div>
+<div class="review" aria-live="polite" aria-atomic="true">
+  <div class="reviewer"><img alt="" width="58" height="58"><div><strong></strong><small></small></div></div>
+  <div class="stars" role="img"></div>
+  <blockquote></blockquote>
+</div></div></section>
+<section id="contact" class="band"><div class="split">
+<div class="reach"><h2>Get in touch</h2>
+<dl><dt>Email</dt><dd><a id="email-me" href="mailto:chandruselvam1012@gmail.com">chandruselvam1012@gmail.com</a></dd>
+<dt>Phone</dt><dd><a href="tel:+916369431485">+91 63694 31485</a></dd>
+<dt>Location</dt><dd>Erode, Tamil Nadu, India</dd>
+<dt>Find me online</dt><dd class="social-links"><a class="github" href="https://github.com/ChandraMohan1012" aria-label="Chandru on GitHub"><svg viewBox="0 0 24 24" width="24" fill="currentColor" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.69-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.03 1.12a10.6 10.6 0 0 1 5.5 0c2.1-1.42 3.02-1.12 3.02-1.12.61 1.51.23 2.63.12 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.35.75 1.02.75 2.06v3c0 .3.2.64.76.53A11 11 0 0 0 12 1Z"/></svg></a><a href="https://www.linkedin.com/in/info-chandramohan" aria-label="Chandru on LinkedIn"><svg width="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.5" cy="4.6" r="2.2"/><path d="M2.5 8.5h4V22h-4zM9 8.5h3.9v1.9c1-1.6 2.5-2.3 4.4-2.3 4 0 4.7 2.7 4.7 6.3V22h-4v-7.1c0-2-.4-3.2-2.2-3.2-2.1 0-2.7 1.4-2.7 3.4V22H9z"/></svg></a></dd></dl></div>
+<form method="post" action="/api/contact"><label>Your name<input required name="Name" maxlength="100" autocomplete="name" placeholder="Your full name"></label>
+<label>Email address<input type="email" name="Email" maxlength="254" autocomplete="email" required placeholder="Your email address"></label>
+<label>Message<textarea name="Message" maxlength="5000" required placeholder="Tell me what you have in mind…"></textarea></label>
+<button type="submit">Send Message ↗</button><output role="status" style="grid-column:1/-1"></output></form></div>
+<footer><small>© <span id="year"></span> All rights reserved.</small><nav aria-label="Footer"><a href="#reviews">Testimonials</a><a href="#home">Back to top <span aria-hidden="true">↑</span></a></nav></footer></section>
+<script src="portfolio.js"></script>
+    <script>
+        (function () {
+            // Generate extra-wide radial tick marks along the spacious semi-circular arch
+            const svg = document.getElementById('radialDialSvg');
+            const cx = 800;
+            const cy = 760;
+            const innerR = 710;
+            const outerR = 728;
+            const totalTicks = 180;
+
+            for (let i = 0; i <= totalTicks; i++) {
+                const angle = Math.PI + (i / totalTicks) * Math.PI; // 180deg -> 360deg (top arch)
+                const x1 = cx + Math.cos(angle) * innerR;
+                const y1 = cy + Math.sin(angle) * innerR;
+                const x2 = cx + Math.cos(angle) * outerR;
+                const y2 = cy + Math.sin(angle) * outerR;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1.toFixed(1));
+                line.setAttribute('y1', y1.toFixed(1));
+                line.setAttribute('x2', x2.toFixed(1));
+                line.setAttribute('y2', y2.toFixed(1));
+                line.setAttribute('stroke', '#98c2c3');
+                line.setAttribute('stroke-width', '1.4');
+                svg.appendChild(line);
+            }
+
+            })();</script>
+<dialog id="viewer" aria-labelledby="practice" aria-describedby="description">
+        <img alt="">
+        <article aria-live="polite">
+            <header></header>
+            <h2 id="practice"></h2>
+            <p id="description"></p>
+<strong>Key features</strong><ul></ul><strong>Tech stack</strong><p class="stack"></p>
+<a href="#contact">Request a demo ↗</a>
+<nav aria-label="Project navigation"><button type="button">← Previous project</button><button type="button">Next project →</button></nav>
+        </article>
+        <button type="button" aria-label="Close project">×</button>
+    </dialog>
+    <script>
+    (() => {
+        const layer = document.querySelector('.arc-cards-layer');
+        const viewer = document.querySelector('#viewer');
+        const photo = viewer.querySelector('img');
+        const close = viewer.querySelector(':scope > button');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        const projects = [
+  [
+    "Kanakkan",
+    "Personal finance",
+    "Track UPI payments and plan spending around payday, even when you\u2019re offline.",
+    [
+      "Salary-cycle budgets",
+      "Spending forecasts and savings goals"
+    ],
+    "Flutter \u00b7 Supabase \u00b7 FastAPI"
+  ],
+  [
+    "AgroConnect",
+    "Farm marketplace",
+    "Farmers can find workers, rent equipment and sell crops through one marketplace.",
+    [
+      "Local jobs and rental listings",
+      "Offline storage and user reviews"
+    ],
+    "Flutter \u00b7 Hive \u00b7 Supabase"
+  ],
+  [
+    "BillUrai",
+    "Smart grocery checkout",
+    "Scan items as you shop and see the bill change before you reach the checkout.",
+    [
+      "Barcode scanning and product lookup",
+      "Inventory sync and Razorpay payments"
+    ],
+    "Flutter \u00b7 Hive \u00b7 Google Sheets API"
+  ],
+  [
+    "Kanavu Illam",
+    "Architectural visualisation",
+    "Turn a 2D floor plan into a home you can rotate and explore on your phone.",
+    [
+      "Interactive 3D floor plans",
+      "Cost estimates and PDF reports"
+    ],
+    "Flutter \u00b7 Three.js \u00b7 WebGL"
+  ],
+  [
+    "SoilMate",
+    "Crop decision support",
+    "Use soil readings, local weather and leaf photos to explore what to plant and how to care for it.",
+    [
+      "Crop and fertiliser suggestions",
+      "Plant health analysis from photos"
+    ],
+    "Python \u00b7 TensorFlow \u00b7 Flask"
+  ],
+  [
+    "Auto Trading",
+    "Market intelligence",
+    "Compare trading signals across markets using price history, technical indicators and news sentiment.",
+    [
+      "Multi-model signal analysis",
+      "Risk checks and market alerts"
+    ],
+    "Python \u00b7 XGBoost \u00b7 LSTM \u00b7 FastAPI"
+  ],
+  [
+    "Phishing Agent",
+    "Phishing detection",
+    "Check a suspicious link and see which signals influenced the risk assessment.",
+    [
+      "URL classification with multiple models",
+      "SHAP explanations and scan history"
+    ],
+    "Python \u00b7 XGBoost \u00b7 SHAP"
+  ]
+];
+        let currentProject;
+        function renderProject(index){
+            currentProject=(index+projects.length)%projects.length;
+            // The empty space in the paused carousel follows the visible project.
+            if (viewer.open) {
+                card.style.opacity = '';
+                card = layer.children[currentProject];
+                sourceOpacity = getComputedStyle(card).opacity;
+                card.style.setProperty('opacity','0','important');
+            }
+            const [name,tag,description,features,stack]=projects[currentProject];
+            photo.src='project'+currentProject+'.webp';
+            photo.alt=name+' interface mockup';
+            viewer.querySelector('header').textContent=tag;
+            viewer.querySelector('h2').textContent=name;
+            viewer.querySelector('#description').textContent=description;
+            viewer.querySelector('.stack').textContent=stack;
+            viewer.querySelector('ul').replaceChildren(...features.map(text=>{
+                const li=document.createElement('li');
+                li.textContent=text;
+                return li;
+            }));
+            viewer.querySelector('article').scrollTop=0;
+        }
+        let finishTurn;
+        function turn(step){
+            if(closing || !viewer.classList.contains('expanded')) return;
+            finishTurn?.();
+            if(reduced.matches) return renderProject(currentProject+step);
+            const article=viewer.querySelector('article');
+            const mobile=matchMedia('(max-width:680px) and (orientation:portrait)').matches;
+            const box=viewer.getBoundingClientRect();
+            const stage=document.createElement('div');
+            stage.className='turn-stage';
+            stage.inert=true;
+            stage.setAttribute('aria-hidden','true');
+            const oldScroll=article.scrollTop;
+            const before=[photo.cloneNode(),article.cloneNode(true)];
+            renderProject(currentProject+step);
+            const after=[photo,article];
+            const widths=[box.width,article.offsetWidth-2];
+            const hinge=mobile?0:box.width/2;
+            function copy(node,parent,offset=0,scroll=0){
+                const el=node.cloneNode(true);
+                el.removeAttribute('id');
+                el.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+                el.style.left=offset+'px';
+                parent.append(el);
+                el.scrollTop=scroll;
+                return el;
+            }
+            viewer.append(stage);
+            const front=step>0?1:0,back=1-front;
+            if(!mobile)copy(before[back],stage,back?hinge-2:-hinge,oldScroll);
+            const shade=document.createElement('div');
+            shade.className='fold-shade';
+            stage.append(shade);
+            const count=mobile?8:14;
+            const strips=Array.from({length:count},(_,i)=>{
+                const part=document.createElement('div');
+                part.className='paper-strip';
+                stage.append(part);
+                function face(nodes,index,scroll){
+                    const surface=document.createElement('div');
+                    surface.className='paper-face';
+                    part.append(surface);
+                    const width=mobile?box.width:widths[index];
+                    const x=((step>0)===(nodes===before)?i:count-i-1)*width/count;
+                    if(mobile){
+                        copy(nodes[0],surface,-x);
+                        copy(nodes[1],surface,-x,scroll);
+                    }else copy(nodes[index],surface,-x-(index?2:0),scroll);
+                    return surface;
+                }
+                return [part,face(before,front,oldScroll),mobile?null:face(after,back,0)];
+            });
+            let frame;
+            finishTurn=()=>{
+                cancelAnimationFrame(frame);
+                stage.remove();
+                finishTurn=null;
+            };
+            const start=performance.now();
+            function draw(now){
+                const t=Math.min(1,(now-start)/900);
+                if(t>=1)return finishTurn();
+                const angle=Math.PI*(.5-.5*Math.cos(t*Math.PI));
+                const lift=Math.sin(angle);
+                const width=mobile?box.width:widths[front]+(widths[back]-widths[front])*angle/Math.PI;
+                const size=width/count;
+                let x=mobile?(step>0?0:width):hinge,z=0;
+                shade.style.opacity=lift*.6;
+                shade.style.background='linear-gradient(90deg,transparent,rgba(5,22,24,.48) '+(50+step*34*Math.cos(angle))+'%,transparent)';
+                for(let i=0;i<count;i++){
+                    const [part,a,b]=strips[i];
+                    const theta=angle+lift*.82*(.5-(i+.5)/count);
+                    const dx=step*size*Math.cos(theta),dz=size*Math.sin(theta);
+                    const reverse=dx*step<0;
+                    const left=dx<0?x+dx:x;
+                    const depth=dx<0?z+dz:z;
+                    const rotation=reverse?step*(Math.PI-theta):-step*theta;
+                    part.style.left=left+'px';
+                    part.style.width=(size+.55)+'px';
+                    part.style.transform='translateZ('+depth+'px) rotateY('+rotation+'rad)';
+                    a.hidden=reverse;
+                    if(b)b.hidden=!reverse;
+                    part.style.background=mobile?'#faf9f4':'transparent';
+                    part.style.setProperty('--dim',lift*(.08+.26*Math.sin(theta)**4));
+                    x+=dx;
+                    z+=dz;
+                }
+                frame=requestAnimationFrame(draw);
+            }
+            draw(start);
+        }
+        viewer.querySelectorAll('nav button').forEach((btn,i)=>btn.onclick=()=>turn(i?1:-1));
+        // Horizontal swipes turn pages without blocking native vertical scrolling.
+        let swipeStart;
+        viewer.addEventListener('touchstart',event=>{
+            swipeStart=event.touches.length===1 && !event.target.closest('button,a')
+                ? event.touches[0] : null;
+        },{passive:true});
+        viewer.addEventListener('touchcancel',()=>swipeStart=null);
+        viewer.addEventListener('touchend',event=>{
+            if(!swipeStart)return;
+            const end=event.changedTouches[0];
+            const dx=end.clientX-swipeStart.clientX, dy=end.clientY-swipeStart.clientY;
+            swipeStart=null;
+            if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6)turn(dx<0?1:-1);
+        },{passive:true});
+        window.addEventListener('resize',()=>finishTurn?.());
+        viewer.onkeydown=e=>{
+            if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+                e.preventDefault();
+                if(!e.repeat)turn(e.key==='ArrowLeft'?-1:1);
+            }
+        };
+        viewer.querySelector('a').onclick=async e=>{
+            e.preventDefault();
+            const message=document.querySelector('#contact textarea');
+            if(!message.value)message.value='I’d like to see a demo of '+projects[currentProject][0]+'.';
+            await dismiss();
+            location.hash='contact';
+            document.querySelector('#contact').scrollIntoView();
+        };
+
+let card, flight, closing, sourceOpacity;
+        function origin() {
+            const rect = card.getBoundingClientRect();
+            const target = photo.getBoundingClientRect();
+            const x = rect.left + rect.width/2 - target.left - target.width/2;
+            const y = rect.top + rect.height/2 - target.top - target.height/2;
+            const matrix = new DOMMatrix(getComputedStyle(card).transform);
+            const angle = Math.atan2(matrix.b, matrix.a);
+            return 'perspective(1200px) translate('+x+'px,'+y+'px) rotate('+angle+'rad) rotateY(0deg) scale('+card.offsetWidth/target.width+','+card.offsetHeight/target.height+')';
+        }
+        const front = 'perspective(1200px) translate(0px,0px) rotate(0rad) rotateY(360deg) scale(1)';
+        layer.addEventListener('click', event => {
+            const selected = event.target.closest('.arc-photo-card');
+            if (!selected || viewer.open) return;
+            card = selected;
+            closing = false;
+            const orbit = layer.getAnimations({subtree:true})
+                .filter(a=>a.animationName==='clockwise-arc')
+                .map(a=>[a,a.currentTime]);
+            layer.classList.add('paused');
+            getComputedStyle(card).animationPlayState;
+            for (const [animation,time] of orbit) animation.currentTime=time;
+            renderProject(Array.from(layer.children).indexOf(card));
+            sourceOpacity = getComputedStyle(card).opacity;
+            close.style.visibility = 'hidden';
+            viewer.showModal();
+            card.style.setProperty('opacity','0','important');
+            const home = {transform:origin(), opacity:sourceOpacity,
+                borderRadius:18*photo.offsetWidth/card.offsetWidth+'px'};
+            flight = photo.animate([home, {transform:front,opacity:1,borderRadius:'28px'}],
+                {duration:reduced.matches ? 0 : 850, easing:'cubic-bezier(.25,.58,.24,1)'});
+            close.style.visibility = 'hidden';
+            flight.finished.then(() => {
+                if (closing || !viewer.open) return;
+                viewer.classList.add('expanded');
+                close.style.visibility = '';
+                close.animate([{opacity:0},{opacity:1}], {delay:reduced.matches ? 0 : 300, duration:150,fill:'backwards'});
+            });
+        });
+        async function dismiss() {
+            if (closing) return;
+            closing = true;
+            finishTurn?.();
+            close.style.visibility = 'hidden';
+            const article = viewer.querySelector('article');
+            if (viewer.classList.contains('expanded')) {
+                viewer.classList.remove('expanded');
+                if (!reduced.matches) {
+                    // Flush styles so the closing transitions exist before awaiting them.
+                    getComputedStyle(photo).translate;
+                    await Promise.allSettled([...photo.getAnimations(), ...article.getAnimations()]
+                        .map(animation=>animation.finished));
+                }
+            }
+            if (!reduced.matches && flight.currentTime > 0) {
+                // Run the same animation backwards and hold the last frame until handoff.
+                const home = flight.effect.getKeyframes()[0];
+                if (flight.playState === 'finished') {
+                    flight.effect.setKeyframes([{transform:origin(),opacity:sourceOpacity,
+                        borderRadius:home.borderRadius},{transform:front,opacity:1,borderRadius:'28px'}]);
+                }
+                flight.effect.updateTiming({fill:'both'});
+                flight.reverse();
+                await flight.finished;
+            }
+            flight.cancel();
+            card.style.opacity = '';
+            viewer.close();
+            close.style.visibility = '';
+            layer.classList.remove('paused');
+        }
+        viewer.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
+        viewer.addEventListener('click', e => { if (e.target === viewer || e.target === close) dismiss(); });
+    })();
+    </script>
+</body>
+</html>
