@@ -133,12 +133,22 @@ scheduleReview()
 get('#contact form').onsubmit=async e=>{
  e.preventDefault()
  const form=e.currentTarget, button=form.querySelector('button'), status=form.querySelector('output')
- if(button.disabled)return
+ if(button.disabled || form.elements.botcheck.checked)return
+ const data=new FormData(form)
+ for(const field of ['name','email','message']){
+  const value=data.get(field).trim()
+  if(!value){
+   status.textContent='Please enter your '+field+'.'
+   form.elements[field].focus()
+   return
+  }
+  data.set(field,value)
+ }
  button.disabled=true
  status.textContent='Sending…'
  try{
-  const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))})
-  if(response.status!==201)throw Error()
+  const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data})
+  if(!response.ok || (await response.json()).success!==true)throw Error()
   form.reset()
   status.textContent='Thanks! Your message was received.'
  }catch{
