@@ -360,7 +360,8 @@ button,a,summary,.review{touch-action:manipulation}
 .ask-head,.ask-bar,.ask-next{display:flex;align-items:center;gap:10px}
 .ask-head{justify-content:space-between}
 #faq h2{font-size:21px;margin:0;letter-spacing:-.03em}
-.ask-head span{display:inline-block;color:#008775;font-size:26px;vertical-align:middle}
+.ask-head h2{display:flex;align-items:center;gap:9px}
+.ask-loop{filter:drop-shadow(0 0 3px #35ceab55);transform-origin:center}
 .ask button,.ask select{cursor:pointer;color:inherit;font:inherit;background:transparent;border:none}
 .ask button{border-radius:24px;font-weight:600}
 .ask-head button,.ask-bar button{width:40px;height:40px;font-size:23px;background:#edf6f4}
@@ -388,9 +389,9 @@ button,a,summary,.review{touch-action:manipulation}
 .ask-next{overflow:auto;padding:9px 0;flex-shrink:0}
 .ask-next button{white-space:nowrap;font-size:14px;padding:8px 14px;border-radius:24px}
 @media(prefers-reduced-motion:no-preference){
- .ask-head span{animation:ask-star 3s ease-in-out infinite}
+ .ask-loop{animation:ask-spin 5s linear infinite}
  .ask-home strong{animation:ask-glow 5s ease-in-out infinite alternate}
- @keyframes ask-star{50%{transform:rotate(90deg) scale(.8)}}
+ @keyframes ask-spin{to{transform:rotate(360deg)}}
  @keyframes ask-glow{to{background-position:100%}}
 }
 @media(max-width:620px){
