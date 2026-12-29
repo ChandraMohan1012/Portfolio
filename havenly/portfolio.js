@@ -149,6 +149,7 @@ get('#contact form').onsubmit=async e=>{
  try{
   const response=await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body:data})
   if(!response.ok || (await response.json()).success!==true)throw Error()
+  window.portfolioEvent?.('generate_lead')
   form.reset()
   status.textContent='Thanks! Your message was received.'
  }catch{
@@ -179,6 +180,7 @@ function showService(index,animate=true){
  })
  if(open){
   const [title,description]=services[index]
+  window.portfolioEvent?.('view_service',{service_name:title})
   servicePanel.querySelector('small').textContent='SERVICE   0'+(index+1)+'  /  06'
   servicePanel.querySelector('h2').textContent=title
   servicePanel.querySelector('p').textContent=description

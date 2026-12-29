@@ -706,6 +706,7 @@
             .facts {font-size:11px}
         }
     </style><link rel="stylesheet" href="portfolio.css">
+<script defer src="/analytics.js"></script>
 </head>
 <body>
     <!-- Hero Section -->
@@ -920,6 +921,7 @@
                 card.style.setProperty('opacity','0','important');
             }
             const [name,tag,description,features,stack]=projects[currentProject];
+            window.portfolioEvent?.('view_project',{project_name:name});
             photo.src='project'+currentProject+'.webp';
             photo.alt=name+' interface mockup';
             viewer.querySelector('header').textContent=tag;
