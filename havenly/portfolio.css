@@ -389,9 +389,9 @@ button,a,summary,.review{touch-action:manipulation}
 .ask-next{overflow:auto;padding:9px 0;flex-shrink:0}
 .ask-next button{white-space:nowrap;font-size:14px;padding:8px 14px;border-radius:24px}
 @media(prefers-reduced-motion:no-preference){
- .ask-loop{animation:ask-spin 5s linear infinite}
+ .ask-trace{animation:ask-flow 3s linear infinite}
  .ask-home strong{animation:ask-glow 5s ease-in-out infinite alternate}
- @keyframes ask-spin{to{transform:rotate(360deg)}}
+ @keyframes ask-flow{to{stroke-dashoffset:-100}}
  @keyframes ask-glow{to{background-position:100%}}
 }
 @media(max-width:620px){
@@ -404,3 +404,4 @@ button,a,summary,.review{touch-action:manipulation}
  .ask-log{font-size:15px}
 }
 .ask-head button,.ask-bar button{padding:0;display:grid;place-items:center;line-height:1;flex:none}
+@media(prefers-reduced-motion:reduce){.ask-trace{display:none}}
