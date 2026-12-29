@@ -71,23 +71,26 @@ services.forEach(([name,text,id],index)=>{
  get('#list').append(item)
 })
 info.querySelector('button').onclick=()=>info.close()
-const quotes=['The prototype helped us spot a missing step in checkout before the build began.','We can now update the product catalogue ourselves, even from a phone.','The dashboard brings our weekly orders and deliveries into one view.']
+const quotes=[
+ 'Working with Chandru on two projects was a great experience. He understood my requirements and was always open to feedback.',
+ 'Chandru turned our idea into a working application. His practical suggestions made the project even better.',
+ 'Easy to communicate with, patient with changes and always ready to help throughout the project.',
+ 'Chandru understood our vision and made complex features simple and easy to use.'
+]
 let review=0
 const profiles=[
- ['Maya Ellis','Product Lead, Stride','1580489944761-15a19d654956.webp',5],
- ['Daniel Lee','Founder, Nook','1500648767791-00dcc994a43e.webp',4],
- ['Anna Reed','Operations Manager, Roast','1573496359142-b8d87734a5a2.webp',5]
+ ['Guhan','BillUrai & Auto Trading System','G'],
+ ['Deepan','AgroConnect','D'],
+ ['Ajmal Adhif','AgroConnect','AA'],
+ ['Biravin Kumar','SoilMate','BK']
 ]
 const panel=get('.review')
 function show(n){
  review=(review+n+profiles.length)%profiles.length
- const [name,role,photo,rating]=profiles[review]
- panel.querySelector('img').src=photo
+ const [name,role,initials]=profiles[review]
+ panel.querySelector('img').src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58"><circle cx="29" cy="29" r="29" fill="#103b3e"/><text x="29" y="36" text-anchor="middle" fill="white" font-family="sans-serif" font-size="20">'+initials+'</text></svg>')
  panel.querySelector('strong').textContent=name
  panel.querySelector('small').textContent=role
- const stars=panel.querySelector('.stars')
- stars.setAttribute('aria-label',rating+' out of 5 stars')
- stars.innerHTML=Array.from({length:5},(_,i)=>'<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(i<rating?'currentColor':'none')+'" stroke="currentColor" stroke-linejoin="round" d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></svg>').join('')
  panel.querySelector('blockquote').textContent='“'+quotes[review]+'”'
  panel.getAnimations().forEach(a=>a.cancel())
  if(n&&!matchMedia('(prefers-reduced-motion: reduce)').matches)

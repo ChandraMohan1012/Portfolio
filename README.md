@@ -18,5 +18,5 @@ The public form key in havenly/index.html identifies the recipient. Replace it
 with your own before reusing this site. The legacy Python /api/contact route
 is separate and unused by the form. Keep contact.sqlite private.
 
-Before public deployment, replace illustrative project images and sample testimonials, review contact
+Before public deployment, replace illustrative project images, review contact
 details, and use production hosting with persistent storage, HTTPS and spam protection.
