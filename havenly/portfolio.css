@@ -353,8 +353,8 @@ button,a,summary,.review{touch-action:manipulation}
 .reach .social-links{display:flex;gap:12px;align-items:center}.reach .social-links a{width:44px;height:44px}
 
 .reviewer img[src="review-deepan.webp"]{box-sizing:border-box;object-position:center top;padding:3px 6px 0;background:white}
-#faq{background:#edf6f4;color:#103b3e;padding-block:clamp(42px,5vw,78px)}
-#faq .split{display:block;max-width:1200px;margin:auto}
+#faq{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;min-height:100svh;box-sizing:border-box;background:#edf6f4;color:#103b3e;padding-block:clamp(42px,5vw,78px)}
+#faq .split{display:block;width:100%;max-width:1200px;margin:auto}
 #faq h2{text-align:center;margin-bottom:30px}
 #faq .chat:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);height:400px;background:white;border-radius:24px;overflow:hidden;box-shadow:0 14px 42px #103b3e12;border:1px solid #cfe4e1}
 .chat-head,.chat-topics{display:flex;align-items:center;gap:12px;padding:14px 24px}
