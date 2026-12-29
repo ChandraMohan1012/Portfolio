@@ -384,7 +384,7 @@ button,a,summary,.review{touch-action:manipulation}
 .ask-log{padding:10px 6px;line-height:1.5;font-size:16px}
 .ask-log strong{display:block;text-align:right;color:#376864;margin:10px 0}
 .ask-log div{position:relative;padding-left:28px}
-.ask-log div:before{content:'✦';position:absolute;left:0;color:#008775;font-size:21px}
+.ask-log .ask-loop{position:absolute;left:0;top:0;width:23px;height:23px}
 .ask-log a{display:block;width:fit-content;color:#00695e;font-weight:700;margin-top:5px}
 .ask-next{overflow:auto;padding:9px 0;flex-shrink:0}
 .ask-next button{white-space:nowrap;font-size:14px;padding:8px 14px;border-radius:24px}

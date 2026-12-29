@@ -827,12 +827,16 @@
    const q=document.createElement('strong'), a=document.createElement('div')
    q.textContent=items[i][0]
    log.setAttribute('aria-busy','true')
+   const icon=find('.ask-head .ask-loop').cloneNode(true)
+   icon.querySelector('defs').remove()
+   const answer=document.createTextNode('')
+   a.append(icon,answer)
    log.append(q,a)
    log.focus({preventScroll:true})
    const words=items[i][1].split(' ')
    const instant=matchMedia('(prefers-reduced-motion: reduce)').matches
    function render(){
-     a.textContent+=instant?words.splice(0).join(' '):words.shift()+' '
+     answer.data+=instant?words.splice(0).join(' '):words.shift()+' '
      if(words.length)timer=setTimeout(render,42)
      else{
        timer=null
