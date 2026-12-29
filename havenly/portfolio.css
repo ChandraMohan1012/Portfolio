@@ -353,9 +353,9 @@ button,a,summary,.review{touch-action:manipulation}
 .reach .social-links{display:flex;gap:12px;align-items:center}.reach .social-links a{width:44px;height:44px}
 
 .reviewer img[src="review-deepan.webp"]{box-sizing:border-box;object-position:center top;padding:3px 6px 0;background:white}
-#faq{padding:38px 5%;background:#edf6f4;color:#103b3e}
-.ask{max-width:1200px;margin:auto;background:radial-gradient(ellipse at 50% 0%,#d9faf3,transparent 65%),white;border:1px solid #cee4df;border-radius:26px;box-shadow:0 16px 48px #103b3e0d;padding:16px 24px 20px}
-.ask:has(.ask-source[hidden]){height:400px;display:flex;flex-direction:column;box-sizing:border-box}
+#faq{padding:0;color:#103b3e}
+.ask{background:radial-gradient(ellipse at 50% 0%,#d9faf3,transparent 65%),white;padding:28px 5% 32px}
+.ask:has(.ask-source[hidden]){height:476px;display:flex;flex-direction:column;box-sizing:border-box}
 .ask [hidden]{display:none!important}
 .ask-head,.ask-bar,.ask-next{display:flex;align-items:center;gap:10px}
 .ask-head{justify-content:space-between}
@@ -390,8 +390,8 @@ button,a,summary,.review{touch-action:manipulation}
  @keyframes ask-glow{to{background-position:100%}}
 }
 @media(max-width:620px){
- #faq{padding:25px 3%}
- .ask{padding:12px}
+ .ask{padding:18px 4%}
+ .ask:has(.ask-source[hidden]){height:450px}
  .ask-cards{gap:8px}
  .ask-cards button{padding:14px 6px;justify-content:center;font-size:14px;gap:5px}
  .ask-cards button:after{display:none}
