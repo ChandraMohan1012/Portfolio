@@ -351,3 +351,5 @@ button,a,summary,.review{touch-action:manipulation}
  #contact footer{margin-top:32px;padding-top:14px}
 }
 .reach .social-links{display:flex;gap:12px;align-items:center}.reach .social-links a{width:44px;height:44px}
+
+.reviewer img[src="review-deepan.webp"]{box-sizing:border-box;object-position:center top;padding:3px 6px 0;background:white}
