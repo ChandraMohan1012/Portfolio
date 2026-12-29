@@ -375,7 +375,9 @@ button,a,summary,.review{touch-action:manipulation}
 .ask-cards svg{width:21px;color:#08776c}
 .ask-cards button:after{content:'↗';margin-left:auto;color:#52807d}
 .ask button:hover{background:#d2f4eb}
-.ask-bar{padding:7px 8px 7px 18px;border-radius:32px;background:#effbf9;border:2px solid #317e79;box-shadow:0 6px 18px #103b3e21}
+.ask-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;flex:none;padding:10px 12px 10px 18px;border-radius:28px;background:#effbf9;border:2px solid #317e79;box-shadow:0 6px 18px #103b3e21}
+.ask-bar button{justify-self:end}
+.ask-bar:focus-within{box-shadow:0 0 0 3px #317e7926}
 .ask select{flex:1;min-width:0;font-size:16px;height:40px}
 .ask-bar button,.ask-bar button:hover{background:#103b3e;color:white}
 .ask-log{padding:10px 6px;line-height:1.5;font-size:16px}
