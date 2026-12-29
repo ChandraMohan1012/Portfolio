@@ -1,0 +1,20 @@
+# Chandra Mohan R (Chandru)
+
+> AI & Agentic AI Engineer | Full-Stack Developer in Gobichettipalayam, Erode, Tamil Nadu, India.
+
+## Portfolio
+
+- [Home](https://chandramohanr.pages.dev/)
+- [My story](https://chandramohanr.pages.dev/about)
+- [LinkedIn](https://www.linkedin.com/in/info-chandramohan/)
+- [GitHub](https://github.com/ChandraMohan1012)
+
+## Projects
+
+- [Kanakkan](https://chandramohanr.pages.dev/projects/kanakkan/): Track UPI payments and plan spending around payday, even when you’re offline.
+- [AgroConnect](https://chandramohanr.pages.dev/projects/agroconnect/): Farmers can find workers, rent equipment and sell crops through one marketplace.
+- [BillUrai](https://chandramohanr.pages.dev/projects/billurai/): Scan items as you shop and see the bill change before you reach the checkout.
+- [Kanavu Illam](https://chandramohanr.pages.dev/projects/kanavu-illam/): Turn a 2D floor plan into a home you can rotate and explore on your phone.
+- [SoilMate](https://chandramohanr.pages.dev/projects/soilmate/): Use soil readings, local weather and leaf photos to explore what to plant and how to care for it.
+- [Auto Trading](https://chandramohanr.pages.dev/projects/auto-trading/): Compare trading signals across markets using price history, technical indicators and news sentiment.
+- [Phishing Agent](https://chandramohanr.pages.dev/projects/phishing-agent/): Check a suspicious link and see which signals influenced the risk assessment.

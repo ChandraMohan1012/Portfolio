@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chandramohanr.pages.dev/sitemap.xml
