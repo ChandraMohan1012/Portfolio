@@ -79,16 +79,16 @@ const quotes=[
 ]
 let review=0
 const profiles=[
- ['Guhan','BillUrai & Auto Trading System','G'],
- ['Deepan','AgroConnect','D'],
- ['Ajmal Adhif','AgroConnect','AA'],
- ['Biravin Kumar','SoilMate','BK']
+ ['Guhan','BillUrai & Auto Trading System','guhan'],
+ ['Deepan','AgroConnect','deepan'],
+ ['Ajmal Adhif','AgroConnect','ajmal'],
+ ['Biravin Kumar','SoilMate','biravin']
 ]
 const panel=get('.review')
 function show(n){
  review=(review+n+profiles.length)%profiles.length
- const [name,role,initials]=profiles[review]
- panel.querySelector('img').src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 58"><circle cx="29" cy="29" r="29" fill="#103b3e"/><text x="29" y="36" text-anchor="middle" fill="white" font-family="sans-serif" font-size="20">'+initials+'</text></svg>')
+ const [name,role,photo]=profiles[review]
+ panel.querySelector('img').src='review-'+photo+'.webp'
  panel.querySelector('strong').textContent=name
  panel.querySelector('small').textContent=role
  panel.querySelector('blockquote').textContent='“'+quotes[review]+'”'
