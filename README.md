@@ -1,125 +1,41 @@
-# Chandra Mohan - Portfolio Website
+![Portfolio — Personal portfolio with project case studies and client testimonials. Cloudflare Pages serves the static site from portfolio-final.](docs/project-cover.svg)
 
-A modern, responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS showcasing the work and skills of Chandra Mohan, an AI/ML Developer & Mobile App Developer.
+[Open the live portfolio](https://chandramohanr.pages.dev/) · [Browse the deployed source](https://github.com/ChandraMohan1012/Portfolio/tree/portfolio-final/havenly) · [LinkedIn](https://www.linkedin.com/in/info-chandramohan/)
 
-## 🚀 Features
+I’m Chandra Mohan R, a software engineer based in Gobichettipalayam, India. My portfolio brings together client work, independent projects and research. Explore [Kanakkan](https://chandramohanr.pages.dev/projects/kanakkan/) for offline budgeting or [SoilMate](https://chandramohanr.pages.dev/projects/soilmate/) for crop recommendations.
 
-- **Modern Design**: Clean, professional interface with a dark theme and teal accent colors
-- **Responsive Layout**: Fully responsive design that works on all devices
-- **Interactive Animations**: Smooth animations and hover effects throughout
-- **TypeScript**: Type-safe development with TypeScript
-- **Tailwind CSS**: Utility-first CSS framework for rapid styling
-- **Performance Optimized**: Built with Next.js for optimal performance and SEO
+## Which version should I run?
 
-## 📋 Sections
+| Branch | What it contains |
+| --- | --- |
+| `portfolio-final` | The live Cloudflare Pages site. Static HTML, CSS and JavaScript live in `havenly/`. |
+| `main` | The Next.js 14 version with TypeScript and Tailwind CSS. This README lives here. |
 
-- **Hero**: Dynamic typing animation showcasing different roles
-- **About**: Personal introduction and background
-- **Skills**: Technical skills organized by categories
-- **Projects**: Featured projects with descriptions and technologies used
-- **Education**: Academic background and coursework
-- **Certifications**: Professional certifications and achievements
-- **Currently Learning**: Ongoing learning and development
-- **Contact**: Contact information and social media links
+## Preview the live version locally
 
-## 🛠️ Technologies Used
+With Git and Python 3 installed, run the following in a new directory.
 
-- **Next.js 14**: React framework with App Router
-- **TypeScript**: Type-safe JavaScript
-- **Tailwind CSS**: Utility-first CSS framework
-- **Font Awesome**: Icons and symbols
-- **Poppins Font**: Modern typography
+~~~bash
+git clone --branch portfolio-final https://github.com/ChandraMohan1012/Portfolio.git
+cd Portfolio
+python -m http.server 8000 --bind 127.0.0.1 --directory havenly
+~~~
 
-## 🚀 Getting Started
+Open http://localhost:8000 and follow a project link to check the detail pages. Cloudflare Pages publishes the contents of `havenly/` without a compilation step.
 
-### Prerequisites
+## Run the Next.js version
 
-- Node.js 18+ installed on your machine
-- npm or yarn package manager
+Use a separate checkout with Node.js and npm.
 
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd chandra-mohan-portfolio
-```
-
-2. Install dependencies:
-```bash
-npm install
-```
-
-3. Run the development server:
-```bash
+~~~bash
+git clone --branch main https://github.com/ChandraMohan1012/Portfolio.git portfolio-next
+cd portfolio-next
+npm ci
 npm run dev
-```
+~~~
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
+Open http://localhost:3000. Start with [the home page](src/app/page.tsx) and [section components](src/components). Run `npm run build` followed by `npm start` to preview a production build.
 
-## 📝 Scripts
+## Usage
 
-- `npm run dev` - Start the development server
-- `npm run build` - Build the application for production
-- `npm run start` - Start the production server
-- `npm run lint` - Run ESLint for code linting
-
-## 🎨 Customization
-
-The website uses a custom color scheme defined in `tailwind.config.js`:
-
-- **Primary/Accent**: `#64ffda` (Teal/Cyan)
-- **Dark Background**: `#0c1626` and `#1a2332`
-- **Text Colors**: Various shades for hierarchy
-
-To customize the portfolio:
-
-1. Update personal information in the component files
-2. Modify the color scheme in `tailwind.config.js`
-3. Add or remove sections as needed
-4. Update project information in `Projects.tsx`
-5. Modify skills and certifications in respective components
-
-## 📱 Responsive Design
-
-The website is fully responsive with breakpoints:
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
-
-## 🔧 Project Structure
-
-```
-src/
-├── app/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-└── components/
-    ├── About.tsx
-    ├── Certifications.tsx
-    ├── Contact.tsx
-    ├── CurrentlyLearning.tsx
-    ├── Education.tsx
-    ├── Footer.tsx
-    ├── Hero.tsx
-    ├── Navigation.tsx
-    ├── Projects.tsx
-    └── Skills.tsx
-```
-
-## 📄 License
-
-This project is for personal use. Feel free to use it as inspiration for your own portfolio!
-
-## 👤 Contact
-
-**Chandra Mohan**
-- Email: chandruselvam1012@gmail.com
-- Phone: +91 6369431485
-- LinkedIn: [info-chandramohan](https://linkedin.com/in/info-chandramohan)
-- GitHub: [ChandraMohan1012](https://github.com/ChandraMohan1012)
-
----
-
-Built with ❤️ by Chandra Mohan
+This is a personal portfolio. Feel free to use it as inspiration for your own site.
