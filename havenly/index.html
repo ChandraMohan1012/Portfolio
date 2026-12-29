@@ -774,81 +774,99 @@
   <div class="reviewer"><img alt="" width="58" height="58"><div><strong></strong><small></small></div></div>
   <blockquote></blockquote>
 </div></div></section>
-<section class="band" id="faq"><div class="split"><h2>Got questions?</h2><div class="chat" hidden>
- <div class="chat-head"><span class="chat-avatar" aria-hidden="true">C</span><div><strong>Chandru</strong><small>Available for work</small></div>
- <button type="button" aria-label="Restart conversation">↻ Reset</button></div>
- <div class="chat-log" role="log" aria-label="FAQ conversation" tabindex="0"></div>
- <div class="chat-topics"><a href="#contact">Contact me ↗</a></div>
-</div>
-<div>
+<section class="band" id="faq">
+<div class="ask">
+ <div class="ask-head"><h2><span aria-hidden="true">✦</span> Ask Chandru</h2><button type="button" title="New conversation" aria-label="New conversation">↻</button></div>
+ <div class="ask-home" hidden>
+  <strong>What would you like to know?</strong>
+  <div class="ask-cards"></div>
+ </div>
+ <div class="ask-log" hidden role="log" aria-label="Conversation" tabindex="0"></div>
+ <div class="ask-next" hidden></div>
+ <form class="ask-bar" hidden>
+  <select aria-label="Choose a question" required><option value="">Choose a question…</option></select>
+  <button aria-label="Ask selected question">↑</button>
+ </form>
+ <div class="ask-source">
 <details><summary>Are you taking on freelance projects?</summary><p>Yes. I work remotely with startups, businesses and individuals worldwide from Gobichettipalayam in Erode, Tamil Nadu, India.</p></details>
 <details><summary>What should I include in a project enquiry?</summary><p>Tell me who will use the product, what they need to do and when you want to launch. If you have a budget in mind, include it too.</p></details>
 <details><summary>Is the first consultation free?</summary><p>Initial consultations are paid. Ask me about the fee before booking.</p></details>
 <details><summary>Are you open to job opportunities?</summary><p>Yes. I’m interested in AI and full-stack engineering roles. Send me the job description, team location and working arrangements using the contact form below.</p></details>
-</div></div><script>
+ </div>
+</div>
+<script>
 (()=>{
- const chat=document.querySelector('#faq .chat')
- const source=chat.nextElementSibling
- const log=chat.querySelector('.chat-log')
- const topics=chat.querySelector('.chat-topics')
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let pending
- function say(text,side='reply'){
-   const bubble=document.createElement('div')
-   bubble.className=side
-   bubble.textContent=text
-   if(!side.includes('typing')){
-     const stamp=document.createElement('time')
-     const now=new Date()
-     stamp.dateTime=now.toISOString()
-     stamp.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
-     bubble.append(stamp)
-   }
-   log.append(bubble)
-   log.scrollTop=log.scrollHeight
-   return bubble
+ const root=document.querySelector('#faq')
+ const find=s=>root.querySelector(s)
+ const home=find('.ask-home'), log=find('.ask-log'), next=find('.ask-next')
+ const bar=find('.ask-bar'), select=find('select'), source=find('.ask-source')
+ const items=Array.from(source.querySelectorAll('details'),d=>[d.querySelector('summary').textContent,d.querySelector('p').textContent])
+ items.push(['What projects have you built?','I built Kanakkan to help people plan spending around payday. My other projects include AgroConnect, SoilMate and BillUrai.'],
+ ['What’s your expertise?','I build AI agents, web and mobile apps, and backend APIs. I also automate workflows like reporting.'],
+ ['How much experience do you have?','I have 2+ years of experience and have completed 10+ projects.'])
+ const labels=['Freelancing','Project brief','Consultation fees','Hiring','My projects','My expertise','Experience']
+ const paths=['M3 7h18v14H3zM8 7V3h8v4M3 12h18M12 11v3','M3 11L21 3l-8 18-2-8zM11 13L21 3','M2 6h8l2 3h10v11H2z','M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18']
+ const related=[[1,2,4],[2,0,5],[1,0,4],[6,5,4],[5,6,0],[4,3,0],[3,4,5]]
+ let timer
+ function choice(i,icon){
+   const b=document.createElement('button')
+   b.type='button'
+   if(icon)b.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+icon+'"/></svg>'
+   b.append(labels[i])
+   b.onclick=()=>ask(i)
+   return b
  }
- function restart(){
-   clearTimeout(pending)
-   pending=null
+ function ask(i){
+   if(timer)return
+   home.hidden=next.hidden=true
+   log.hidden=false
+   select.value=''
+   const q=document.createElement('strong'), a=document.createElement('div')
+   q.textContent=items[i][0]
+   log.setAttribute('aria-busy','true')
+   log.append(q,a)
+   log.focus({preventScroll:true})
+   const words=items[i][1].split(' ')
+   const instant=matchMedia('(prefers-reduced-motion: reduce)').matches
+   function render(){
+     a.textContent+=instant?words.splice(0).join(' '):words.shift()+' '
+     if(words.length)timer=setTimeout(render,42)
+     else{
+       timer=null
+       const link=document.createElement('a')
+       const [href,label]=i===4?['#projects','Explore projects']:i===5?['#services','Explore services']:['#contact','Contact me']
+       link.href=href
+       link.textContent=label+' ↗'
+       a.append(link)
+       next.replaceChildren(...related[i].map(j=>choice(j)))
+       next.hidden=false
+       next.scrollLeft=0
+       log.setAttribute('aria-busy','false')
+     }
+     log.scrollTop=log.scrollHeight
+   }
+   render()
+ }
+ function reset(){
+   clearTimeout(timer)
+   timer=null
+   log.hidden=next.hidden=true
    log.replaceChildren()
-   topics.scrollLeft=0
-   const label=document.createElement('small')
-   label.className='chat-label'
-   label.textContent='Quick answers · Choose a topic below'
-   log.append(label)
-   say('Hey Chandru 👋 What do you build?', 'question')
-   say('Hi! I build AI agents, websites and mobile apps. I also automate everyday tasks like putting together reports.')
+   log.setAttribute('aria-busy','false')
+   home.hidden=false
+   select.value=''
  }
- const labels=['Freelancing','Project brief','Consultation fees','Hiring']
- source.querySelectorAll('details').forEach((item,i)=>{
-   const question=item.querySelector('summary').textContent
-   const answer=item.querySelector('p').textContent
-   const button=document.createElement('button')
-   button.type='button'
-   button.textContent=labels[i] || question
-   button.title=question
-   button.onclick=()=>{
-     if(pending)return
-     say(question,'question')
-     const dots=say('','reply typing')
-     dots.setAttribute('aria-label','Typing')
-     dots.innerHTML='<i></i><i></i><i></i>'
-     pending=setTimeout(()=>{
-       dots.remove()
-       say(answer)
-       pending=null
-     },reduced.matches?0:650)
-   }
-   topics.insertBefore(button,topics.querySelector('a'))
- })
- chat.querySelector('.chat-head button').onclick=restart
+ items.forEach(([q],i)=>select.add(new Option(q,i)))
+ ;[4,5,0,3].forEach((i,k)=>find('.ask-cards').append(choice(i,paths[[2,3,0,1][k]])))
+ bar.onsubmit=e=>{e.preventDefault();if(select.value)ask(Number(select.value))}
+ find('.ask-head button').onclick=reset
  source.hidden=true
- chat.hidden=false
- restart()
+ bar.hidden=false
+ reset()
 })()
 </script>
 </section>
+
 <section id="contact" class="band"><div class="split">
 <div class="reach"><h2>Get in touch</h2>
 <dl><dt>Email</dt><dd><a id="email-me" href="mailto:chandruselvam1012@gmail.com">chandruselvam1012@gmail.com</a></dd>
