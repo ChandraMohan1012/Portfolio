@@ -353,7 +353,36 @@ button,a,summary,.review{touch-action:manipulation}
 .reach .social-links{display:flex;gap:12px;align-items:center}.reach .social-links a{width:44px;height:44px}
 
 .reviewer img[src="review-deepan.webp"]{box-sizing:border-box;object-position:center top;padding:3px 6px 0;background:white}
-#faq{background:white;color:#103b3e}
-#faq details{border-bottom:1px solid #103b3e33}
-#faq summary{cursor:pointer;font-weight:700;padding:18px 0;line-height:1.45}
-#faq p{line-height:1.6;margin:0 0 20px}
+#faq{
+ background:radial-gradient(ellipse at top,#f1fbf9,transparent 68%),#deefec;
+ color:#103b3e;position:relative;isolation:isolate;overflow:hidden;
+ padding-block:clamp(60px,8vw,112px)
+}
+#faq::before,#faq::after{
+ content:"";position:absolute;z-index:-1;width:46vw;aspect-ratio:1;border-radius:50%;
+ background:repeating-radial-gradient(circle,transparent 0 17px,#287d7c18 18px 19px);
+ pointer-events:none
+}
+#faq::before{left:-29vw;bottom:-19vw}
+#faq::after{right:-28vw;top:-18vw}
+#faq .split{display:block;max-width:820px;margin:auto}
+#faq h2{text-align:center;margin:0 0 clamp(28px,4vw,48px);font-size:clamp(34px,5vw,64px)}
+#faq h2::before{content:"FAQ";display:block;font-size:13px;letter-spacing:.22em;color:#186561;margin-bottom:14px}
+#faq details{background:white;border-radius:18px;margin-top:12px;box-shadow:0 5px 18px #103b3e08;--pad:clamp(16px,3vw,28px)}
+#faq summary{
+ cursor:pointer;list-style:none;font-weight:700;padding:20px var(--pad);line-height:1.4;
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;font-size:clamp(16px,1.6vw,20px);border-radius:18px
+}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary:focus-visible{outline:3px solid #14666a}
+#faq summary::after{
+ content:"";width:34px;height:34px;border-radius:50%;color:#103b3e;
+ background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat,#deefec
+}
+#faq summary:hover::after,#faq details[open] summary::after{background-color:#103b3e;color:white}
+#faq details[open] summary::after{background-size:14px 2px,0 0}
+#faq p{font-size:clamp(16px,1.4vw,18px);line-height:1.6;margin:0;color:#37595a;padding:0 var(--pad) 24px;max-width:62ch}
+@media(prefers-reduced-motion:no-preference){
+ #faq details[open] p{animation:faq-in .25s ease-out}
+ @keyframes faq-in{from{opacity:0;transform:translateY(-6px)}}
+}
