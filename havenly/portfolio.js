@@ -403,4 +403,3 @@ dial.onkeydown=e=>{
   turnDial((e.key==='ArrowRight'?1:-1)*360/7)
  }
 }
-get('#year').textContent=new Date().getFullYear()

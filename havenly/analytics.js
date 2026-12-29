@@ -2,11 +2,12 @@
   const id = 'G-KZMBN617XH'
   const key = 'portfolio.analytics.v1'
   const host = document.createElement('div')
-  document.body.append(host)
+  const slot = document.getElementById('privacy-controls')
+  ;(slot || document.body).append(host)
   const ui = host.attachShadow({mode:'open'})
   ui.innerHTML = `
     <style>
-      :host{display:block;background:#103b3e;color:#efffff;text-align:center;font:14px/1.5 Jakarta,system-ui,sans-serif;padding:12px}
+      :host{display:block;background:#103b3e;color:#efffff;text-align:center;font:14px/1.5 Jakarta,system-ui,sans-serif;padding:${slot ? '0' : '12px'}}
       a,button{color:inherit;font:inherit;text-underline-offset:3px}
       button{cursor:pointer;border:0;background:none;text-decoration:underline;padding:8px}
       section{position:fixed;bottom:16px;left:16px;width:min(396px,calc(100vw - 32px));box-sizing:border-box;padding:20px;text-align:left;background:#103b3e;color:white;border:1px solid #ffffff42;border-radius:20px;box-shadow:0 8px 32px #001b2040;z-index:2147483646;max-height:85vh;overflow:auto}
