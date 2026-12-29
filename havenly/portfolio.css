@@ -353,3 +353,7 @@ button,a,summary,.review{touch-action:manipulation}
 .reach .social-links{display:flex;gap:12px;align-items:center}.reach .social-links a{width:44px;height:44px}
 
 .reviewer img[src="review-deepan.webp"]{box-sizing:border-box;object-position:center top;padding:3px 6px 0;background:white}
+#faq{background:white;color:#103b3e}
+#faq details{border-bottom:1px solid #103b3e33}
+#faq summary{cursor:pointer;font-weight:700;padding:18px 0;line-height:1.45}
+#faq p{line-height:1.6;margin:0 0 20px}
