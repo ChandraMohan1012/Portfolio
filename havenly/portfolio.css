@@ -405,7 +405,7 @@ button,a,summary,.review{touch-action:manipulation}
 @media(prefers-reduced-motion:no-preference){
  .ask-loop path{animation:ask-flex 1.45s ease-in-out infinite alternate}
  @keyframes ask-flex{
-  from{d:path("M18 18 C14 12 12 9 9 9 C0 9 0 27 9 27 C15 27 21 13 26 13 C33 13 33 23 26 23 C23 23 21 22 18 18 Z")}
-  to{d:path("M18 18 C15 14 13 13 10 13 C3 13 3 23 10 23 C15 23 21 9 27 9 C36 9 36 27 27 27 C24 27 22 24 18 18 Z")}
+  from{d:path("M21 18 C17 13 14 9 10 9 C0 9 0 27 10 27 C14 27 17 23 21 18 C24 14 26 12 28 12 C36 12 36 24 28 24 C26 24 24 22 21 18 Z")}
+  to{d:path("M15 18 C12 14 10 12 8 12 C0 12 0 24 8 24 C10 24 12 22 15 18 C19 13 22 9 26 9 C36 9 36 27 26 27 C22 27 19 23 15 18 Z")}
  }
 }
