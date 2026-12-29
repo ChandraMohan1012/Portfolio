@@ -774,11 +774,11 @@
   <div class="reviewer"><img alt="" width="58" height="58"><div><strong></strong><small></small></div></div>
   <blockquote></blockquote>
 </div></div></section>
-<section class="band" id="faq"><div class="split"><h2>Working with me.</h2><div class="chat" hidden>
+<section class="band" id="faq"><div class="split"><h2>Got questions?</h2><div class="chat" hidden>
  <div class="chat-head"><span class="chat-avatar" aria-hidden="true">C</span><div><strong>Chandru</strong><small>Available for work</small></div>
- <button type="button" aria-label="Restart conversation">↻ Restart</button></div>
+ <button type="button" aria-label="Restart conversation">↻ Reset</button></div>
  <div class="chat-log" role="log" aria-label="FAQ conversation" tabindex="0"></div>
- <div class="chat-topics"><a href="#contact">Let’s talk ↗</a></div>
+ <div class="chat-topics"><a href="#contact">Contact me ↗</a></div>
 </div>
 <div>
 <details><summary>Are you taking on freelance projects?</summary><p>Yes. I work remotely with startups, businesses and individuals worldwide from Gobichettipalayam in Erode, Tamil Nadu, India.</p></details>
@@ -797,6 +797,13 @@
    const bubble=document.createElement('div')
    bubble.className=side
    bubble.textContent=text
+   if(!side.includes('typing')){
+     const stamp=document.createElement('time')
+     const now=new Date()
+     stamp.dateTime=now.toISOString()
+     stamp.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+     bubble.append(stamp)
+   }
    log.append(bubble)
    log.scrollTop=log.scrollHeight
    return bubble
@@ -806,7 +813,12 @@
    pending=null
    log.replaceChildren()
    topics.scrollLeft=0
-   say('Hey, I’m Chandru 👋 Pick a topic below to see my answers.')
+   const label=document.createElement('small')
+   label.className='chat-label'
+   label.textContent='Quick answers · Choose a topic below'
+   log.append(label)
+   say('Hey Chandru 👋 What do you build?', 'question')
+   say('Hi! I build AI agents, websites and mobile apps. I also automate everyday tasks like putting together reports.')
  }
  const labels=['Freelancing','Project brief','Consultation fees','Hiring']
  source.querySelectorAll('details').forEach((item,i)=>{
