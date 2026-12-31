@@ -1,0 +1,7 @@
+{
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "test -f havenly/index.html",
+  "outputDirectory": "havenly",
+  "cleanUrls": true
+}
